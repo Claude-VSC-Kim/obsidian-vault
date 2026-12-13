@@ -1,0 +1,48 @@
+---
+created: 2026-12-13
+status: 신규
+security: 일반
+status_updated: 2026-12-13
+tags: [git, github, agents, profiles, workflow]
+---
+
+# 에이전트 프로필 GitHub 작업 규칙
+
+- 상위 카테고리: [[02_Projects]]
+- 관련: [[02_Projects/GitHub-Obsidian 동기화/개요]] · [[02_Projects/GitHub-Obsidian 동기화/런북]] · [[02_Projects/GitHub-Obsidian 동기화/저장소 맵]]
+- 생성: 2026-12-13
+
+## 적용 범위
+
+- 모든 에이전트 프로필(pm, designer, architect, dev, qa)과 원격/클라우드/서버 작업자.
+- GitHub 원격 저장소의 프로젝트 코드에 적용. 볼트/백업은 별도 규칙.
+
+## 기본 규칙
+
+1. 작업 전 최신화: `git fetch --prune` → `git switch main` → `git pull --ff-only` → 작업 브랜치 생성. 오래된 main에서 시작 금지.
+2. 프로필 하나 = 작업 하나 = 브랜치 하나. 브랜치: `profile/<프로필>/<작업>/<날짜>` (예: `profile/dev/promo-api/2026-12-13`).
+3. `main` 직접 푸시 금지. 자기 브랜치에만 커밋/푸시하고 PR로 병합. 다른 프로필 브랜치/남의 코드 수정 금지.
+4. PR은 작게: AC/파일 영역/검증 명령/잔여 위험 포함. 테스트/QA 증거 없이 병합 금지.
+5. 병합 전 최신 `origin/main` 반영. 충돌은 소유 프로필이 자기 브랜치에서 해결.
+6. 병합: PR 우선, `merge --no-ff`. QA 통과/PM 승인 후 병합. 병합 후 main pull/스모크 테스트.
+
+## PM이 꼬이지 않게
+
+- PM은 범위/요구사항/통합 순서/릴리스 기준/최종 판정 소유. 코드 충돌 해결은 기본적으로 소유 프로필(dev/designer/architect) 책임.
+- PM은 병합 순서/승격 기준만 조정하고, 코드 충돌을 직접 고치지 않는다. 필요하면 소유자에게 되돌린다.
+- 다중 프로필/에픽: `integration/<에픽>/<날짜>` 브랜치에서 프로필 브랜치를 통합. 각 소유자는 자기 브랜치에서 main/integration 충돌을 해결. QA가 통합 테스트, PM이 통합 결과 검토 후 main으로 `--no-ff` 병합.
+- 소규모 단일 프로필: 프로필 브랜치 → main PR. PM은 QA 증거 확인 후 병합.
+- PM이 병합할 때도 자기 작업 공간에서 최신 main을 pull/병합한 뒤 진행. 병합 전 `git status`/diff/테스트 확인.
+
+## 프로필별 책임
+
+- pm: PR/통합 순서/범위/승인. 코드 직접 수정 최소.
+- designer: 디자인 문서/UI 계약. 앱 코드 직접 수정 금지(명시 위임 예외).
+- architect: 설계/기술 계약. 구현 위임.
+- dev: 코드 구현/충돌 해결/테스트. 자기 브랜치 책임.
+- qa: 독립 검증/결함 리포트/승인 판단. 소스 수정 금지.
+
+## 예외/롤백
+
+- 긴급 핫픽스도 브랜치/PR 원칙을 유지. 예외는 PM 승인 + 사후 기록.
+- 자동 푸시/병합 실패 시 중단. 로컬 커밋만 남기고 수동 확인 후 병합.
