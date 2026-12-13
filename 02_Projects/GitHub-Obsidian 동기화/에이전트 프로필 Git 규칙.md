@@ -20,7 +20,7 @@ tags: [git, github, agents, profiles, workflow]
 ## 기본 규칙
 
 1. 작업 전 최신화: `git fetch --prune` → `git switch main` → `git pull --ff-only` → 작업 브랜치 생성. 오래된 main에서 시작 금지.
-2. 프로필 하나 = 작업 하나 = 브랜치 하나. 브랜치: `profile/<프로필>/<작업>/<날짜>` (예: `profile/dev/promo-api/2026-12-13`).
+2. 프로필 하나 = 작업 하나 = 브랜치 하나. 브랜치: `<프로필>/<작업>` (예: `dev/promo-api`).
 3. `main` 직접 푸시 금지. 자기 브랜치에만 커밋/푸시하고 PR로 병합. 다른 프로필 브랜치/남의 코드 수정 금지.
 4. PR은 작게: AC/파일 영역/검증 명령/잔여 위험 포함. 테스트/QA 증거 없이 병합 금지.
 5. 병합 전 최신 `origin/main` 반영. 충돌은 소유 프로필이 자기 브랜치에서 해결.
@@ -30,7 +30,7 @@ tags: [git, github, agents, profiles, workflow]
 
 - PM은 범위/요구사항/통합 순서/릴리스 기준/최종 판정 소유. 코드 충돌 해결은 기본적으로 소유 프로필(dev/designer/architect) 책임.
 - PM은 병합 순서/승격 기준만 조정하고, 코드 충돌을 직접 고치지 않는다. 필요하면 소유자에게 되돌린다.
-- 다중 프로필/에픽: `integration/<에픽>/<날짜>` 브랜치에서 프로필 브랜치를 통합. 각 소유자는 자기 브랜치에서 main/integration 충돌을 해결. QA가 통합 테스트, PM이 통합 결과 검토 후 main으로 `--no-ff` 병합.
+- 다중 프로필/에픽: `integration/<에픽>` 브랜치에서 프로필 브랜치를 통합. 각 소유자는 자기 브랜치에서 main/integration 충돌을 해결. QA가 통합 테스트, PM이 통합 결과 검토 후 main으로 `--no-ff` 병합.
 - 소규모 단일 프로필: 프로필 브랜치 → main PR. PM은 QA 증거 확인 후 병합.
 - PM이 병합할 때도 자기 작업 공간에서 최신 main을 pull/병합한 뒤 진행. 병합 전 `git status`/diff/테스트 확인.
 
@@ -49,6 +49,13 @@ tags: [git, github, agents, profiles, workflow]
 - dev: 코드 구현/충돌 해결/테스트. 자기 브랜치 책임.
 - qa: 독립 검증/결함 리포트/승인 판단. 소스 수정 금지.
 - default: 사용자 작업 프로필. main 병합 가능(최신화/확인 후).
+
+## OCI 배포/데몬
+
+- OCI는 root 권한 보유. systemd로 데몬 제어/재시작/롤백 가능.
+- 실행 중인 웹/앱 서비스는 배포/변경 후 `systemctl status/restart`, 로그/헬스체크 확인. 실패 시 이전 릴리스/설정으로 롤백.
+- 서비스별 `systemctl show -p User,Group,WorkingDirectory,ExecStart <service>`로 실행 조건 확인. 배포 전 영향 범위/무중단 가능 여부/롤백 계획 확인.
+- 운영 중 서비스는 무작정 restart하지 말고 의존성/포트/세션 영향 확인. 필요하면 `reload` 우선.
 
 ## 예외/롤백
 
