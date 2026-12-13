@@ -9,6 +9,14 @@ status_updated: 2026-12-11
 - 상위 카테고리: [[Claude]]
 - 관련: [[CLAUDE-문서-후보]] · [[에이전트 위임과 검증]]
 
+## 하위 노트
+- [[AGENTS.template]]
+- [[CLAUDE.template]]
+- [[rules/area.md]]
+- [[skills/example/SKILL.md]]
+- [[skills/example/reference.md]]
+- [[agents/reviewer.md]]
+
 ## 고정/변수
 | 부분 | 고정 | 변수 |
 |---|---|---|
