@@ -14,7 +14,7 @@ tags: [git, github, agents, profiles, workflow]
 
 ## 적용 범위
 
-- 모든 에이전트 프로필(pm, designer, architect, dev, qa)과 원격/클라우드/서버 작업자.
+- 모든 에이전트 프로필(pm, designer, architect, dev, qa, default)과 원격/클라우드/서버 작업자.
 - GitHub 원격 저장소의 프로젝트 코드에 적용. 볼트/백업은 별도 규칙.
 
 ## 기본 규칙
@@ -24,7 +24,7 @@ tags: [git, github, agents, profiles, workflow]
 3. `main` 직접 푸시 금지. 자기 브랜치에만 커밋/푸시하고 PR로 병합. 다른 프로필 브랜치/남의 코드 수정 금지.
 4. PR은 작게: AC/파일 영역/검증 명령/잔여 위험 포함. 테스트/QA 증거 없이 병합 금지.
 5. 병합 전 최신 `origin/main` 반영. 충돌은 소유 프로필이 자기 브랜치에서 해결.
-6. 병합: PR 우선, `merge --no-ff`. QA 통과/PM 승인 후 병합. 병합 후 main pull/스모크 테스트.
+6. 병합: PR 우선, `merge --no-ff`. pm은 QA 통과/PM 승인 후, default는 최신화/확인 후 병합. 병합 후 main pull/스모크 테스트.
 
 ## PM이 꼬이지 않게
 
@@ -48,6 +48,7 @@ tags: [git, github, agents, profiles, workflow]
 - architect: 설계/기술 계약. 구현 위임.
 - dev: 코드 구현/충돌 해결/테스트. 자기 브랜치 책임.
 - qa: 독립 검증/결함 리포트/승인 판단. 소스 수정 금지.
+- default: 사용자 작업 프로필. main 병합 가능(최신화/확인 후).
 
 ## 예외/롤백
 
