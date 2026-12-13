@@ -34,6 +34,13 @@ tags: [git, github, agents, profiles, workflow]
 - 소규모 단일 프로필: 프로필 브랜치 → main PR. PM은 QA 증거 확인 후 병합.
 - PM이 병합할 때도 자기 작업 공간에서 최신 main을 pull/병합한 뒤 진행. 병합 전 `git status`/diff/테스트 확인.
 
+## 병합 권한
+
+- `main`에 병합할 수 있는 프로필은 `pm`과 `default`뿐이다.
+- 다른 프로필(designer/architect/dev/qa)은 `main`에 직접 병합하지 않는다. PR을 올리고 pm/default에 인계한다.
+- pm: QA/테스트와 통합이 깨끗할 때만 병합한다.
+- default: default 프로필로 작업할 때 최신화/확인 후 병합할 수 있다.
+
 ## 프로필별 책임
 
 - pm: PR/통합 순서/범위/승인. 코드 직접 수정 최소.
