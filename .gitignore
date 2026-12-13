@@ -1,0 +1,9 @@
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/hermes-agent/data.json
+.obsidian/plugins/hermes-agent/graph-cache.json
+.obsidian/plugins/hermes-agent/history.json
+.trash/
+.vault.lock
+.DS_Store
+*.log

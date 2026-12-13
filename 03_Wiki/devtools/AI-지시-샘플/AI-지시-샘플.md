@@ -1,0 +1,66 @@
+---
+created: 2026-12-06
+tags: [ai, instructions, samples, adapters]
+status: 승인
+security: 일반
+status_updated: 2026-12-11
+---
+
+# AI 지시 샘플
+
+- 상위 카테고리: [[devtools]]
+- 관련: [[AI 설정 인덱스]] · [[Claude]] · [[ChatGPT 구독 절약]]
+
+## 하위 노트
+
+- 직접 자식 노트 없음. 실제 샘플 원본은 `files/` 아래 파일 지도 참조.
+
+## 사용 원칙
+
+- 이 폴더는 샘플/어댑터다. 프로젝트 루트에 통째로 복사하지 말고, 필요한 파일만 가져간다.
+- `files/` 아래 원본은 관리 노트가 아니라 복사 가능한 지시문 샘플이다. 링크 감사에서는 `--exclude 03_Wiki/devtools/AI-지시-샘플/files`로 분리한다.
+- 공통 내용은 `files/AGENTS.md` 기준선에 두고, AI별 파일은 얇은 어댑터로 유지한다. 독립 복사본을 늘리지 않는다.
+- 샘플은 2026-12-06 공식 문서 기준이며, 2026-12-11 사용자 요청으로 공통 토큰/맥락 규칙을 적용했다. 이 환경에는 여러 CLI가 없어 실제 로드/적용은 확인하지 못했다(문서 기준/미검증). 클린 세션 테스트는 사용자 요청으로 생략.
+- 비밀/개인 경로/자격증명 넣지 않는다.
+
+## 파일 지도
+
+| 샘플 경로 | AI/표면 | 역할 | 검증 |
+|---|---|---|---|
+| `files/AGENTS.md` | Codex CLI/IDE, Claude Code, Gemini CLI(설정 시), Copilot 에이전트, Windsurf/Cline 등 | 공통 기준선 | 문서 기준/미검증 |
+| `files/claude/CLAUDE.md` | Claude Code CLI/IDE | Claude 전용 어댑터 | 문서 기준/미검증 |
+| `../Claude/samples/` | Claude Code CLI/IDE | 규칙/어댑터/스킬/서브에이전트/훅 샘플 | 문서 기준/미검증 |
+| `files/copilot/.github/copilot-instructions.md` | GitHub/IDE Copilot | 저장소 전체 지시 | 문서 기준/미검증 |
+| `files/copilot/.github/instructions/example.instructions.md` | Copilot 경로별 | `applyTo` 경로 규칙 | 문서 기준/미검증 |
+| `files/gemini/GEMINI.md` | Gemini CLI | 컨텍스트 파일 | 문서 기준/미검증 |
+| `files/openai/ChatGPT instructions.md` | ChatGPT 웹/앱 | Custom instructions 템플릿(전역)/프로젝트·메모리 매핑 | 문서 기준/미검증 |
+| `files/windsurf/.windsurf/rules/base.md` | Windsurf IDE/CLI | 규칙 파일/활성화 모드 | 문서 기준/미검증 |
+| `files/cline/.clinerules/base.md` | Cline IDE/CLI | 조건부 규칙(`paths:`) | 문서 기준/미검증 |
+| `files/aider/CONVENTIONS.md` | Aider 터미널 | 명시적 포함 컨벤션 | 문서 기준/미검증 |
+| `files/cursor/.cursor/rules/base.mdc` | Cursor IDE/CLI/Cloud | 프로젝트 규칙(`.mdc`/frontmatter) | 문서 기준/미검증 |
+| `files/roo/.roo/rules/base.md` | Roo Code IDE/CLI | 워크스페이스 규칙 디렉터리 | 문서 기준/미검증 |
+| `files/continue/.continue/rules/base.md` | Continue IDE/CLI | 프로젝트 규칙(렉시코딕) | 문서 기준/미검증 |
+
+## 사용 절차
+
+1. 프로젝트에서 필요한 샘플만 복사한다.
+2. `AGENTS.md` 기준선을 프로젝트 내용으로 교체한다.
+3. AI별 파일은 공통 규칙을 반복하지 말고 어댑터/포맷만 유지한다. 같은 내용이 길어지면 공통 노트로 링크/생성한다.
+4. 새 세션에서 해당 규칙을 요구하는 작업을 돌려 실제 로드/적용을 확인한다.
+5. 확인 결과를 `[[AI 설정 인덱스]]`의 상태/검증 열에 기록한다.
+
+## 2026-12-11 적용
+
+- 공통 기준선 `AGENTS.md`에 토큰/맥락 5개 규칙(맥락/범위, 입력 최소화, 참조/지침, 도구/연결, 보안)을 추가.
+- `claude/CLAUDE.md`, `gemini/GEMINI.md`는 공통 규칙을 복제하지 않고 제품별 세션/도구/로드 구현만 추가.
+- `files/openai/ChatGPT instructions.md` 추가: ChatGPT는 파일 기반이 아니라 맞춤 지침/프로젝트/메모리 매핑.
+- 모델/추론 라우팅은 첫 읽기 파일이 아니라 실행 설정/운영 노트로 분리.
+- 사용자 요청으로 클린 세션 테스트는 생략. 실제 로드/적용은 미검증(문서 기준/미검증) 유지.
+
+## 주의
+
+- `AGENTS.md`는 널리 지원되지만 만능이 아니다. Copilot 저장소 전체 Chat은 `copilot-instructions.md`, Claude Code는 `.claude/rules/`, Windsurf/Cline은 규칙 디렉터리를 별도로 봐야 한다.
+- Cursor는 `.cursor/rules/*.mdc`(plain `.md` 무시), Roo는 `.roo/rules/`(Workspace 우선), Continue는 `.continue/rules/*.md`(루트 `AGENTS.md` 아님)를 기준으로 한다.
+- Aider는 자동 로드가 아니라 `/read`/`--read`가 필요하다.
+- 이 샘플은 코드가 아니라 설정 파일이다. 실행 코드/의존성 없음.
+- 링크 감사에서는 `files/` 아래 복사 가능한 지시문 샘플을 노트 감사에서 제외한다(원본 지시문 아티팩트).

@@ -1,0 +1,18 @@
+---
+created: 2026-12-06
+tags: [claude, claude-code, hub]
+status: 승인
+security: 일반
+status_updated: 2026-12-06
+---
+
+# Claude
+
+- 상위 카테고리: [[devtools]]
+- 하위: [[CLAUDE-문서-후보]]
+- 관련: [[Claude Code CLI 토큰 절약]] · [[AI 설정 인덱스]]
+
+## 내용
+
+- [[CLAUDE-문서-후보]] — CLAUDE.md에 넣을/넣지 말 것, 복사 템플릿, 토큰 절약과의 관계
+- 상세: [[Claude Code CLI 토큰 절약]] — Hermes에서 Claude Code CLI 사용 시 토큰 절감/구독/오픈소스

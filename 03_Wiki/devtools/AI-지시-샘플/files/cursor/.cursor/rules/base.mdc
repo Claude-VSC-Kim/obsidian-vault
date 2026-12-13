@@ -1,0 +1,12 @@
+---
+description: "Project-wide coding and verification baseline"
+globs: "src/**/*.ts"
+alwaysApply: false
+---
+# [SAMPLE] Cursor project rule
+
+> SAMPLE: `.cursor/rules/*.mdc` only; a plain `.md` file in this folder is ignored. Use `alwaysApply: true` for every session, or `description` for agent-selected rules.
+
+- Follow the project baseline in `AGENTS.md`/the project instructions.
+- Run the narrowest relevant tests after changes.
+- Keep diffs small and explain trade-offs.

@@ -1,0 +1,57 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.hasProperty("status")
+    - not:
+        - file.inFolder("99_Templates")
+properties:
+  status:
+    displayName: 상태
+  security:
+    displayName: 보안 등급
+  status_updated:
+    displayName: 상태 변경일
+  file.name:
+    displayName: 문서
+  file.folder:
+    displayName: 폴더
+views:
+  - type: table
+    name: 전체 문서
+    order:
+      - file.name
+      - status
+      - security
+      - status_updated
+      - file.folder
+  - type: kanban
+    name: 승인 워크플로
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 신규
+      - 승인 대기
+      - 승인
+      - 보관
+  - type: table
+    name: 검토 필요
+    filters:
+      or:
+        - status == "신규"
+        - status == "승인 대기"
+    order:
+      - file.name
+      - status
+      - status_updated
+      - file.folder
+  - type: table
+    name: 기밀 문서
+    filters:
+      and:
+        - security == "기밀"
+    order:
+      - file.name
+      - status
+      - status_updated
+      - file.folder
