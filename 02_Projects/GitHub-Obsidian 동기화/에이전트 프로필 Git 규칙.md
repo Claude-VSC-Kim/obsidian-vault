@@ -52,6 +52,7 @@ tags: [git, github, agents, profiles, workflow]
 
 ## OCI 배포/데몬
 
+- OCI는 현재 전제/후보. 환경 결정 후 이 섹션을 갱신.
 - OCI는 root 권한 보유. systemd로 데몬 제어/재시작/롤백 가능.
 - 실행 중인 웹/앱 서비스는 배포/변경 후 `systemctl status/restart`, 로그/헬스체크 확인. 실패 시 이전 릴리스/설정으로 롤백.
 - 서비스별 `systemctl show -p User,Group,WorkingDirectory,ExecStart <service>`로 실행 조건 확인. 배포 전 영향 범위/무중단 가능 여부/롤백 계획 확인.
