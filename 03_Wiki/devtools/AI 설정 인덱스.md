@@ -3,7 +3,7 @@ created: 2026-12-06
 tags: [ai, instructions, agents-md, settings, index]
 status: 승인
 security: 일반
-status_updated: 2026-12-11
+status_updated: 2026-12-15
 ---
 
 # AI 설정 인덱스
@@ -52,6 +52,7 @@ status_updated: 2026-12-11
   3. `AGENTS.md` 기준선을 만들고, 빠진 부분만 AI별 어댑터 노트로 추가.
   4. 프로젝트에서는 AI별 파일을 생성/연결하고, 원문은 위키에 유지. 복사본을 여러 개 직접 편집하지 않는다.
   5. 새 세션에서 실제 로드/적용을 확인하고 상태/출처를 갱신.
+- 임포트 판단 순서/자동 로드 조건: [[CLAUDE-문서-후보]] 6절. 이 인덱스는 AI별 로드/어댑터 매핑만 둔다.
 
 ## 4. 설정 축적 형식
 

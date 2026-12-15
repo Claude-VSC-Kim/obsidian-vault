@@ -3,7 +3,7 @@ created: 2026-12-06
 tags: [claude, claude-code, hub]
 status: 승인
 security: 일반
-status_updated: 2026-12-06
+status_updated: 2026-12-15
 ---
 
 # Claude
@@ -15,4 +15,5 @@ status_updated: 2026-12-06
 ## 내용
 
 - [[CLAUDE-문서-후보]] — CLAUDE.md에 넣을/넣지 말 것, 복사 템플릿, 토큰 절약과의 관계
+- 적용 기준: [[카파시-4원칙-적용-기준]] — 4원칙의 적용/보류 판단과 검증
 - 상세: [[Claude Code CLI 토큰 절약]] — Hermes에서 Claude Code CLI 사용 시 토큰 절감/구독/오픈소스

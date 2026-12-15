@@ -1,7 +1,7 @@
 ---
 status: 승인
 security: 일반
-status_updated: 2026-11-21
+status_updated: 2026-12-15
 ---
 
 # 00_Inbox — 임시 캡처 허브
@@ -13,4 +13,4 @@ status_updated: 2026-11-21
 
 ## 하위 노트
 
-- [[2026-12-13 OCI Linux에서 Claude Desktop 기능 대체 검토]]
+- 없음

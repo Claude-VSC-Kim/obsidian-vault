@@ -3,7 +3,7 @@ created: 2026-12-06
 tags: [claude, claude-code, claude-md, hermes, rules, skills]
 status: 승인
 security: 일반
-status_updated: 2026-12-11
+status_updated: 2026-12-15
 ---
 
 # CLAUDE.md에 넣을 내용 후보
@@ -73,7 +73,15 @@ status_updated: 2026-12-11
 
 검증의 세부(증거, 문법 체크의 한계, Stop hook/CI, 리뷰 기준)는 [[에이전트 위임과 검증]]에 둔다.
 
-## 6. 결정 매트릭스
+## 6. 임포트 기준과 결정 매트릭스
+
+### 임포트 판단 순서
+1. 자동 로드인가? 대상 AI/도구가 그 파일을 세션/매칭 시점에 자동으로 읽는가? 아니면 임포트/링크는 로드되지 않는다. 실제 파일/명시 포함/경로 지정을 쓴다.
+2. 공통인가? 여러 AI/프로젝트에 공통이면 기준선 `AGENTS.md`에 둔다. AI별 파일에는 포맷/세션/툴 차이만 2~3줄.
+3. 범위가 한정인가? 경로/도메인 한정이면 `.claude/rules/*.md`의 `paths:`로 보낸다. 다단계 절차는 스킬, 격리된 역할은 서브에이전트, 예외 없는 안전 규칙은 훅/권한/CI.
+4. 프로젝트 사실인가? 명령/경로/비밀/데이터 제약은 프로젝트별 파일에 둔다. 장기 연구/결정 로그/이력은 별도 노트 + 링크.
+5. 복사하지 않는가? 같은 내용을 여러 파일에 복사하지 않는다. 임포트는 로드 시점/범위가 맞을 때만. 링크는 참조용이고 강제/로드가 아니다.
+
 | 내용 | 집 | 이유 |
 |---|---|---|
 | 설치/테스트/린트/타입체크/실행 명령 | `AGENTS.md` 또는 루트 `CLAUDE.md` | 정확/재사용/세션 로드 |
@@ -119,3 +127,8 @@ status_updated: 2026-12-11
 - Claude Code Docs: Best practices, Memory, Skills, Hooks, Permissions, Large codebases, Subagents, Agent teams (2026-12-11 접근).
 - `agent-instruction-sync` reference: sample adapters/loader matrix.
 - Vault: [[에이전트 위임과 검증]] · [[AI 설정 인덱스]] · [[Claude Code CLI 토큰 절약]].
+
+## 12. 2026-12-14 적용/보류
+- 카파시 4원칙은 AI 무관 공통 작업 규칙이므로 기준선에 넣는 것이 적합. [[AGENTS.template]]와 `AI-지시-샘플/files/AGENTS.md`에 `## 작업 원칙` 5줄 적용 완료.
+- 보류: 두 `CLAUDE.md` 어댑터(얇은 유지), 65줄 전체 복제, 외부 설치.
+- 기준/검증/롤백: [[카파시-4원칙-적용-기준]]. 실제 런타임 미검증(문서 기준).
