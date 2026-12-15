@@ -30,3 +30,4 @@ status_updated: 2026-12-15
 - [[RTK 대체 오픈소스 비교]] — RTK 대안 오픈소스 비교(Hermes 지원/라이선스/측정)
 - [[Hermes 플러그인 추천]] — Hermes 플러그인 검색/추천/설치 상태
 - [[CODEX-Obsidian-환경-셋팅]] — CODEX(ChatGPT 6.3) + Obsidian 셋팅 검토(Hermes 사용/미사용, 3차 검토)
+- [[터미널-실행-컨텍스트]] — 헤르메스 셸/호스트/컨테이너 실행 경계와 현재 터미널 가능/불가

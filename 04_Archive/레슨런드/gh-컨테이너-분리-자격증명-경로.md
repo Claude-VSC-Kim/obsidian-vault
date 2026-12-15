@@ -26,3 +26,5 @@ status_updated: 2026-12-15
 3. credential helper는 실제 gh의 절대경로 래퍼로 설정한다. `/usr/bin/gh`처럼 없는 경로를 지정하지 않는다.
 4. 토큰은 `/opt/data` 같은 지속 마운트에 저장하거나 `GH_TOKEN`/secret으로 주입한다. compose yml의 평문 토큰은 피한다.
 5. 자동 커밋/푸시는 `default/<task>`에서만. `human`/다른 프로필은 수동/통제된 커밋·푸시 + PR.
+6. 명령 실행 전에 `hostname`, `id`, `ls -l /var/run/docker.sock`, `docker ps`로 컨텍스트를 확인한다. 헤르메스/에이전트 셸이면 `gh`/`git` 직접; 호스트에서 `hermes` 컨테이너 내부일 때만 `docker exec hermes`; docker 소켓이 없으면 docker 명령은 실행 불가다.
+7. 현재 이 에이전트 셸: hostname 0b1978fcf56d, uid 1000 hermes, docker 소켓 없음, gh `/opt/data/.local/bin/gh` v2.107.0, 로그인 Claude-VSC-Kim(scopes gist/read:org/repo/workflow), git clean, push dry-run Everything up-to-date. `docker exec`는 호스트에서 `hermes` 컨테이너 내부 명령을 실행할 때만 쓴다.

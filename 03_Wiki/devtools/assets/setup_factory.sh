@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# 실행 위치: 호스트(컨테이너 외부). 이 스크립트를 컨테이너 안에서 실행하지 말 것.
 CONTAINER="${CONTAINER:-hermes}"
 
 if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then

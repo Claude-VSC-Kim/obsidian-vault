@@ -16,7 +16,7 @@ status_updated: 2026-11-24
 - 컨테이너 이름 `hermes`, 이미지 `nousresearch/hermes-agent:latest`
 - 볼륨 마운트: `-v ~/.hermes:/opt/data` (호스트 `~/.hermes` = 컨테이너 `/opt/data`)
 - 포트: `8642` (dashboard)
-- 컨테이너 안에서는 항상 `docker exec hermes ...` 로 작업. `docker run -it --rm` 은 일회성 컨테이너를 만들어서 절대 쓰지 않는다.
+- 아래 명령은 호스트(컨테이너 외부)에서 실행한다. 헤르메스/에이전트 셸 안에서는 `docker exec` 없이 직접 실행한다. 호스트에서 컨테이너 내부 명령을 실행할 때만 `docker exec hermes ...`; `docker run -it --rm`은 일회성 컨테이너라 쓰지 않는다.
 
 ## 게이트웨이 상태 확인·재시작
 
