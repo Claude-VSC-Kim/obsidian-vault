@@ -64,7 +64,8 @@ tags: [git, github, agents, profiles, workflow]
 - 리뷰: default/Hermes 또는 pm/qa. pm은 QA 후 병합, default는 최신화/확인 후 병합. 다른 프로필은 `main` 병합 금지/PR 후 인계.
 - 볼트 작업 직렬화: 한 번에 한 프로필/한 PR. 같은 볼트 파일을 동시에 고치지 않는다. 코딩 PR이 볼트를 건드리면 볼트 변경으로 취급하고 병합 순서를 정한다.
 - 병합 후: 원격 `main` 최신 확인 → 로컬 `git pull --ff-only` 또는 로컬 클론이 없으면 `git clone`. 로컬에 미커밋 변경이 있으면 먼저 브랜치/스태시.
-- Obsidian Git 자동 커밋은 현재 브랜치로만. `main`에서 자동 푸시 금지. 에이전트는 Git CLI/도구로 브랜치/커밋/PR, 사람은 Obsidian Git으로 같은 브랜치에서만. 둘을 동시에 쓰지 않는다.
+- 자동 커밋/푸시 허용 범위는 `default/<task>`(default/Hermes 또는 사용자 직접 프롬프트)만이다. `human/<task>`와 pm/designer/architect/dev/qa 브랜치는 자동 커밋/푸시 금지; 수동/통제된 커밋·푸시 + PR. `main` 자동 푸시 금지.
+- Obsidian Git 플러그인은 볼트 전체에 적용되어 브랜치 조건을 못 거른다. 자동 커밋은 `default/*`일 때만 실행되는 래퍼/CLI로 두고, 플러그인은 수동 동기화 또는 자동 끄기. 플러그인과 에이전트 자동 커밋을 동시에 켜지 않는다.
 - 예외: 긴급 사람 직접 `main` 커밋/푸시는 사후 기록 + 리뷰/복구. 기본은 금지.
 
 ## 예외/롤백
