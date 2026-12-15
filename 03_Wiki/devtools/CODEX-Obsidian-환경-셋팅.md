@@ -209,6 +209,7 @@ CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱
 - 운영 결정: 미결정. 권고는 "직접 기본 + Hermes 선택"이다. B(Hermes 중심)는 반복/상시 요구가 확인될 때만 승격한다.
 - 확인 필요: Codex 버전/플랜, Codex 데스크톱의 로컬 플러그인/MCP Apps 지원, Obsidian 1.12+/MCP 플러그인, Linux 호스트에서 Computer Use가 꼭 필요한지, 원격/모바일 필요 여부, Hermes 확장/플러그인 호환성, 실제 비용/한도.
 - 실제 구성 확인: Docker Desktop(WSL2 backend), Obsidian Windows, VS Code Windows + WSL 연결(작업은 WSL), Docker는 VS Code와 별개, Codex 미사용/ChatGPT 구독만, 볼트 1개/GitHub 최신. Obsidian Git 자동 커밋/푸시 설정 여부(플러그인 데이터 없음/미커밋 변경). 기존 OCI 중심 결정과 별개다.
+- 재시작 로그인: `/opt/data` 마운트로 기존 gh 로그인 유지. `GH_TOKEN`이 Hermes 서비스에 주입되면 저장 토큰 없이도 동작. compose 평문 토큰은 피하고 `.env`/secret 사용.
 - 볼트 워크플로 결정: 코딩과 동일하게 `<profile>/<task>` 브랜치 + PR. default/Hermes/직접 지시는 `default/<task>`, 사람 직접은 `human/<task>`. 병합 후 원격 `main` 최신 확인 → 로컬 `pull --ff-only`/clone. `main` 자동 푸시 금지(긴급 예외만 사후 기록).
 - 자동 커밋 조건: `default/<task>`만. `human`/다른 프로필 수동. Obsidian Git 플러그인 전체 자동은 브랜치 조건을 못 거르므로 래퍼/CLI 사용.
 - 판정을 바꾸는 항목: Codex 데스크톱이 로컬 플러그인/MCP Apps를 지원하지 않으면 임베드는 불가하고 `mcp-serve`만 가능하다. OCI Linux에서 Computer Use가 꼭 필요하면 Linux 프리뷰로는 안 되므로 원격 데스크톱 호스트/VM 또는 구조화 도구로 우회한다. 모바일/원격이 필요 없으면 원격 설정을 생략해 단순화한다. 볼트가 Docker named volume이고 Obsidian이 Windows에서 직접 열 수 없으면 클론/바인드 마운트/미러 없이는 직접 셋업이 성립하지 않는다. ChatGPT GitHub 연결은 읽기 전용이라 커밋/푸시는 Obsidian Git/CLI/Codex가 필요하다.
