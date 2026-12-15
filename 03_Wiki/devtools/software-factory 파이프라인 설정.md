@@ -93,6 +93,7 @@ hermes config set kanban.failure_limit 2              # 실패 2회면 중단
   ([[04_Archive/레슨런드/kanban-파이프라인-리뷰게이트-누락]]).
 - PM 직접 작업도 테스트/증거/브랜치/비밀·프로덕션 금지 규칙을 따른다.
 - 2026-12-11 적용: 프로필 5개 SOUL/profile.yaml, setup_factory.sh/노트 갱신. 빈 보드 백업(`/opt/data/cache/software-factory-board-backup-20261211-173012`) 후 보드 설명 새 문구로 재생성/확인. 이 도구 셸은 Docker 소켓 접근 불가로 컨테이너 exec는 미확인; Hermes CLI 새 세션/라이트·복잡 카드 실행은 확인.
+- 2026-12-15: `setup_factory.sh`가 실행 환경 자동 감지(컨테이너 직접/호스트 docker exec), `--check`/`--profile-pr` 지원. `profile-pr` 스킬/스크립트를 각 프로필에 설치해 `<profile>/<task>` 브랜치 + draft PR 자동화. main/다른 프로필 브랜치 가드와 실제 PR 미생성 상태는 데일리에 기록.
 
 ## 관련 노트
 - [[04_Archive/레슨런드/kanban-파이프라인-리뷰게이트-누락]] — 리뷰 게이트 누락 교훈

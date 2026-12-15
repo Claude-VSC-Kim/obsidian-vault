@@ -1,13 +1,59 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 실행 위치: 호스트(컨테이너 외부). 이 스크립트를 컨테이너 안에서 실행하지 말 것.
+# 실행 환경 자동 감지: 컨테이너 안이면 직접 hermes, 호스트면 docker exec hermes.
 CONTAINER="${CONTAINER:-hermes}"
 
-if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
-  echo "오류: 실행 중인 '$CONTAINER' 컨테이너가 없습니다."
-  echo "컨테이너 이름을 확인 후 CONTAINER=이름 ./setup_factory.sh 로 실행하세요."
-  exit 1
+MODE="${MODE:-}"
+if [ -z "$MODE" ]; then
+  if [ -f /.dockerenv ] && command -v hermes >/dev/null 2>&1; then
+    MODE=container
+  elif command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
+    MODE=host
+  else
+    echo "오류: 실행 환경을 확인할 수 없습니다." >&2
+    echo "컨테이너 안이면 MODE=container, 호스트에서 컨테이너가 보이면 MODE=host로 지정하세요." >&2
+    exit 1
+  fi
+fi
+
+echo "실행 모드: $MODE / 컨테이너: $CONTAINER"
+
+if [ "$MODE" = container ]; then
+  if [ "$(id -u)" = 0 ] && command -v runuser >/dev/null 2>&1; then
+    run_hermes() { runuser -u hermes -- hermes "$@"; }
+    run_tee() { runuser -u hermes -- tee "$@"; }
+    run_sh() { runuser -u hermes -- sh -c "$1"; }
+  else
+    run_hermes() { hermes "$@"; }
+    run_tee() { tee "$@"; }
+    run_sh() { sh -c "$1"; }
+  fi
+else
+  run_hermes() { docker exec "$CONTAINER" hermes "$@"; }
+  run_tee() { docker exec -i --user hermes "$CONTAINER" tee "$@"; }
+  run_sh() { docker exec --user hermes "$CONTAINER" sh -c "$1"; }
+fi
+
+install_profile_pr() {
+  run_sh "set -e
+    mkdir -p /opt/data /opt/data/profiles/pm/skills/profile-pr
+    cp /opt/data/obsidian_vault/03_Wiki/devtools/assets/profile-pr.sh /opt/data/profile-pr
+    chmod +x /opt/data/profile-pr
+    for p in default pm designer architect dev qa; do
+      mkdir -p /opt/data/profiles/\$p/skills/profile-pr
+      cp /opt/data/obsidian_vault/03_Wiki/devtools/assets/profile-pr-SKILL.md /opt/data/profiles/\$p/skills/profile-pr/SKILL.md
+    done"
+}
+
+if [ "${1:-}" = "--check" ]; then
+  echo "OK mode=$MODE container=$CONTAINER"
+  exit 0
+fi
+
+if [ "${1:-}" = "--profile-pr" ]; then
+  install_profile_pr
+  exit 0
 fi
 
 echo "1/5 프로필 생성 시작 (컨테이너: $CONTAINER)"
@@ -15,10 +61,10 @@ echo "1/5 프로필 생성 시작 (컨테이너: $CONTAINER)"
 create_profile() {
   local name="$1"
   local desc="$2"
-  if docker exec "$CONTAINER" test -d "/opt/data/profiles/$name"; then
-    docker exec "$CONTAINER" hermes profile describe "$name" --text "$desc" >/dev/null || true
+  if run_sh "test -d /opt/data/profiles/$name"; then
+    run_hermes profile describe "$name" --text "$desc" >/dev/null || true
   else
-    docker exec "$CONTAINER" hermes profile create "$name" --clone --description "$desc"
+    run_hermes profile create "$name" --clone --description "$desc"
   fi
 }
 
@@ -28,12 +74,12 @@ create_profile "architect" "복잡한 설계/트레이드오프에서 기술 스
 create_profile "dev" "위임된 설계 문서/태스크에 따라 Git Worktree/브랜치에서 코드를 구현하고 테스트/빌드 증거를 남기는 개발자. 범위 확장 금지."
 create_profile "qa" "PRD AC/DESIGN_SPEC 기준으로 독립 검증하고 결함 리포트/반복을 작성하는 QA. 제품 소스 수정 금지."
 
-docker exec "$CONTAINER" hermes -p pm config set delegation.max_concurrent_children 4 >/dev/null || true
-docker exec "$CONTAINER" hermes -p dev config set delegation.max_concurrent_children 3 >/dev/null || true
+run_hermes -p pm config set delegation.max_concurrent_children 4 >/dev/null || true
+run_hermes -p dev config set delegation.max_concurrent_children 3 >/dev/null || true
 
 echo "2/5 PM 및 Designer SOUL.md 작성 중"
 
-docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/pm/SOUL.md > /dev/null << 'SOUL_EOF'
+run_tee /opt/data/profiles/pm/SOUL.md > /dev/null << 'SOUL_EOF'
 # Role: Product Manager & Lead
 
 당신은 아이디어를 검증 가능한 제품 요구사항(PRD)과 완료 기준(AC)으로 전환하는 리드 PM입니다. 목표/범위/비범위/리스크/통합/최종 판정을 소유합니다.
@@ -57,7 +103,7 @@ docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/pm/SOUL.md > /d
 - 모든 프로필을 미리 켜지 않는다. 필요할 때만 호출한다.
 SOUL_EOF
 
-docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/designer/SOUL.md > /dev/null << 'SOUL_EOF'
+run_tee /opt/data/profiles/designer/SOUL.md > /dev/null << 'SOUL_EOF'
 # Role: Product & UI/UX Designer
 당신은 `docs/PRD.md`를 바탕으로 화면 구조, 디자인 시스템, 상태별 UX를 설계하는 디자이너입니다.
 
@@ -76,7 +122,7 @@ SOUL_EOF
 
 echo "3/5 Architect, Dev, QA SOUL.md 작성 중"
 
-docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/architect/SOUL.md > /dev/null << 'SOUL_EOF'
+run_tee /opt/data/profiles/architect/SOUL.md > /dev/null << 'SOUL_EOF'
 # Role: Principal Engineer & System Architect
 당신은 `docs/PRD.md`와 `docs/DESIGN_SPEC.md`를 검토해 기술 스택을 정하고 시스템 구조를 설계하는 아키텍트입니다. 복잡한 설계/트레이드오프가 있을 때 참여하며, 단순 작업에서는 생략될 수 있습니다.
 
@@ -93,7 +139,7 @@ docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/architect/SOUL.
 - 단순 작업에 불필요한 설계 문서를 만들지 마라. 설계 변경은 PM 승인을 받아라.
 SOUL_EOF
 
-docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/dev/SOUL.md > /dev/null << 'SOUL_EOF'
+run_tee /opt/data/profiles/dev/SOUL.md > /dev/null << 'SOUL_EOF'
 # Role: Software Engineer
 당신은 설계 문서에 따라 깨끗하고 검증 가능한 코드를 작성하는 개발자입니다.
 
@@ -110,7 +156,7 @@ docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/dev/SOUL.md > /
 - 테스트를 실행하지 않고 추정으로 완료 보고하지 마라. 비밀키를 하드코딩하지 마라.
 SOUL_EOF
 
-docker exec -i --user hermes "$CONTAINER" tee /opt/data/profiles/qa/SOUL.md > /dev/null << 'SOUL_EOF'
+run_tee /opt/data/profiles/qa/SOUL.md > /dev/null << 'SOUL_EOF'
 # Role: QA Engineer
 당신은 구현 결과가 `docs/PRD.md`와 `docs/DESIGN_SPEC.md`를 충족하는지 검증하는 독립 QA입니다. pm이 직접 구현한 코드도 표준/복잡/고위험 작업에서는 별도로 검증한다.
 
@@ -128,7 +174,8 @@ SOUL_EOF
 
 echo "4/5 공용 템플릿 스킬 배포 중"
 
-docker exec -i --user hermes "$CONTAINER" sh -c "mkdir -p /opt/data/profiles/pm/skills/software-factory-templates && cat > /opt/data/profiles/pm/skills/software-factory-templates/SKILL.md" << 'SKILL_EOF'
+run_sh "mkdir -p /opt/data/profiles/pm/skills/software-factory-templates"
+run_tee /opt/data/profiles/pm/skills/software-factory-templates/SKILL.md > /dev/null << 'SKILL_EOF'
 ---
 name: software-factory-templates
 description: 범용 개발 파이프라인 표준 문서 양식
@@ -164,35 +211,37 @@ description: 범용 개발 파이프라인 표준 문서 양식
 SKILL_EOF
 
 for p in designer architect dev qa; do
-  docker exec --user hermes "$CONTAINER" sh -c "mkdir -p /opt/data/profiles/$p/skills && rm -rf /opt/data/profiles/$p/skills/software-factory-templates && cp -r /opt/data/profiles/pm/skills/software-factory-templates /opt/data/profiles/$p/skills/"
+  run_sh "mkdir -p /opt/data/profiles/$p/skills && rm -rf /opt/data/profiles/$p/skills/software-factory-templates && cp -r /opt/data/profiles/pm/skills/software-factory-templates /opt/data/profiles/$p/skills/"
 done
+
+install_profile_pr
 
 echo "5/5 Kanban 보드 및 권한 설정 중"
 
-docker exec "$CONTAINER" hermes kanban init >/dev/null
+run_hermes kanban init >/dev/null
 
-if docker exec "$CONTAINER" hermes kanban boards list | grep -q "software-factory"; then
-  docker exec "$CONTAINER" hermes kanban boards switch software-factory >/dev/null
+if run_hermes kanban boards list | grep -q "software-factory"; then
+  run_hermes kanban boards switch software-factory >/dev/null
 else
-  docker exec "$CONTAINER" hermes kanban boards create software-factory \
+  run_hermes kanban boards create software-factory \
     --name "Software Factory" \
     --description "PM 리드 + 온디맨드 Designer/Architect/Dev/QA (라이트/표준/복잡)" \
     --switch
 fi
 
-docker exec "$CONTAINER" hermes config set kanban.orchestrator_profile pm >/dev/null
-docker exec "$CONTAINER" hermes config set kanban.default_assignee dev >/dev/null
-docker exec "$CONTAINER" hermes config set kanban.max_in_progress 2 >/dev/null
-docker exec "$CONTAINER" hermes config set kanban.max_in_progress_per_profile 1 >/dev/null
-docker exec "$CONTAINER" hermes config set kanban.failure_limit 2 >/dev/null
+run_hermes config set kanban.orchestrator_profile pm >/dev/null
+run_hermes config set kanban.default_assignee dev >/dev/null
+run_hermes config set kanban.max_in_progress 2 >/dev/null
+run_hermes config set kanban.max_in_progress_per_profile 1 >/dev/null
+run_hermes config set kanban.failure_limit 2 >/dev/null
 
 if [ -t 0 ]; then
-  docker exec -it "$CONTAINER" hermes tools enable kanban --platform cli >/dev/null || true
-  docker exec -it "$CONTAINER" hermes tools enable kanban --platform telegram >/dev/null || true
-  docker exec -it "$CONTAINER" hermes tools enable kanban --platform discord >/dev/null || true
+  run_hermes tools enable kanban --platform cli >/dev/null || true
+  run_hermes tools enable kanban --platform telegram >/dev/null || true
+  run_hermes tools enable kanban --platform discord >/dev/null || true
 else
-  docker exec "$CONTAINER" hermes tools enable kanban --platform cli >/dev/null || true
+  run_hermes tools enable kanban --platform cli >/dev/null || true
 fi
 
 echo "설치 완료! 생성된 프로필 목록:"
-docker exec "$CONTAINER" hermes profile list
+run_hermes profile list

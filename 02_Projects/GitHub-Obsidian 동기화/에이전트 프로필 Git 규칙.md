@@ -34,6 +34,13 @@ tags: [git, github, agents, profiles, workflow]
 - 소규모 단일 프로필: 프로필 브랜치 → main PR. PM은 QA 증거 확인 후 병합.
 - PM이 병합할 때도 자기 작업 공간에서 최신 main을 pull/병합한 뒤 진행. 병합 전 `git status`/diff/테스트 확인.
 
+## 프로필 PR 자동화
+- 각 프로필 `skills/profile-pr/SKILL.md`와 `/opt/data/profile-pr`가 설치되어 있다.
+- 사용법: `/opt/data/profile-pr <profile> <task> "<commit message>" "<PR title>" [body-file]`
+- 스크립트는 현재 브랜치가 `<profile>/*`인지 검사하고, `origin/main`을 병합한 뒤 프로필 이름으로 커밋/푸시하고 draft PR을 만든다.
+- `main`이거나 다른 프로필 브랜치면 중단한다. 시크릿처럼 보이는 경로가 스테이징되면 중단한다.
+- 실제 PR 생성/병합은 권한 있는 PM/기본 규칙의 주체를 따른다. 프로필은 자기 PR을 직접 병합하지 않는다.
+
 ## 병합 권한
 
 - `main`에 병합할 수 있는 프로필은 `pm`과 `default`뿐이다.
