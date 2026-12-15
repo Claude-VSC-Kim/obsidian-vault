@@ -31,6 +31,12 @@ case "$profile" in
   *) echo "error: unsupported profile: $profile" >&2; exit 2 ;;
 esac
 
+active_profile="${HERMES_SESSION_PROFILE:-}"
+if [ -n "$active_profile" ] && [ "$active_profile" != "$profile" ]; then
+  echo "error: HERMES_SESSION_PROFILE='$active_profile' != argument '$profile'" >&2
+  exit 2
+fi
+
 case "$task" in
   ""|.*|*/*) echo "error: invalid task slug: $task" >&2; exit 2 ;;
 esac
