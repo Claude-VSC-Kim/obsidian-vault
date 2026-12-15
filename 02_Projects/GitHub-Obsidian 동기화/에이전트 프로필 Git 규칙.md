@@ -58,7 +58,15 @@ tags: [git, github, agents, profiles, workflow]
 - 서비스별 `systemctl show -p User,Group,WorkingDirectory,ExecStart <service>`로 실행 조건 확인. 배포 전 영향 범위/무중단 가능 여부/롤백 계획 확인.
 - 운영 중 서비스는 무작정 restart하지 말고 의존성/포트/세션 영향 확인. 필요하면 `reload` 우선.
 
-## 예외/롤백
+## 볼트/문서에도 동일 적용
+- 볼트/문서 변경도 코딩과 같은 `<profile>/<작업>` 브랜치 + PR. `main` 직접 푸시 금지.
+- 프로필: pm/designer/architect/dev/qa/default. default/Hermes 또는 사람 직접 지시는 `default/<작업>`, 사람 직접 편집은 `human/<작업>` 브랜치. PR에 source(agent/human), 작업 범위, 파일, 검증, 병합 권한을 적는다.
+- 리뷰: default/Hermes 또는 pm/qa. pm은 QA 후 병합, default는 최신화/확인 후 병합. 다른 프로필은 `main` 병합 금지/PR 후 인계.
+- 볼트 작업 직렬화: 한 번에 한 프로필/한 PR. 같은 볼트 파일을 동시에 고치지 않는다. 코딩 PR이 볼트를 건드리면 볼트 변경으로 취급하고 병합 순서를 정한다.
+- 병합 후: 원격 `main` 최신 확인 → 로컬 `git pull --ff-only` 또는 로컬 클론이 없으면 `git clone`. 로컬에 미커밋 변경이 있으면 먼저 브랜치/스태시.
+- Obsidian Git 자동 커밋은 현재 브랜치로만. `main`에서 자동 푸시 금지. 에이전트는 Git CLI/도구로 브랜치/커밋/PR, 사람은 Obsidian Git으로 같은 브랜치에서만. 둘을 동시에 쓰지 않는다.
+- 예외: 긴급 사람 직접 `main` 커밋/푸시는 사후 기록 + 리뷰/복구. 기본은 금지.
 
+## 예외/롤백
 - 긴급 핫픽스도 브랜치/PR 원칙을 유지. 예외는 PM 승인 + 사후 기록.
 - 자동 푸시/병합 실패 시 중단. 로컬 커밋만 남기고 수동 확인 후 병합.
