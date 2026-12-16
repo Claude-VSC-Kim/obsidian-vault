@@ -31,7 +31,7 @@ status_updated: 2026-12-15
 | `agents/reviewer.md` | 읽기 전용 역할 | 역할/출력 형식 고정, tools/모델 변수 |
 | `settings.hooks.json` | 훅 예시 | 이벤트/종료 코드 의미 고정, 명령/경로 변수 |
 | `settings.permissions.json` | 권한 거부 예시 | deny/ask/allow 의미 고정, 경로/명령 변수 |
-| `hooks/block-destructive.sh` | 파괴적 명령 차단 예시 | 훅 출력 형식 고정, 패턴 변수 |
+| `hooks/block-destructive.py` | 파괴적 명령/시크릿 차단 예시 | 훅 출력 형식 고정, 패턴 변수 |
 
 ## 복사 절차
 1. 샘플 세트는 `AGENTS.template.md`/`CLAUDE.template.md` 형태이므로, 프로젝트에는 `AGENTS.md`/`CLAUDE.md`로 복사해 쓴다. 샘플 세트 자체는 프로젝트 밖 작업 폴더에 둔다.
@@ -54,7 +54,7 @@ status_updated: 2026-12-15
 ## 주의
 - 샘플은 자동 발견될 수 있으므로 프로젝트 루트에 그대로 두지 않는다.
 - 카파시 4원칙 적용/보류: [[카파시-4원칙-적용-기준]].
-- `settings.hooks.json`/`block-destructive.sh`는 예시다. `jq`가 필요하고, 실제 정책에 맞게 패턴을 좁힌다.
+- `settings.hooks.json`/`block-destructive.py`는 예시다. `python3`가 필요하고, 실제 정책에 맞게 패턴을 좁힌다.
 - `model: inherit`는 리드 모델을 선택한다. 다른 모델이 필요하면 명시한다.
 - 이 키트는 공식 문서 기준/미검증이다. 실제 런타임은 새 세션에서 확인한다.
 - 링크 감사에서는 이 폴더의 복사 템플릿 6개를 샘플 아티팩트로 제외한다(노트 아님). 이 허브는 링크 감사 대상이다.

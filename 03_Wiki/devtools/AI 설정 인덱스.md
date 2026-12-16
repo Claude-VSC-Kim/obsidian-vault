@@ -3,13 +3,13 @@ created: 2026-12-06
 tags: [ai, instructions, agents-md, settings, index]
 status: 승인
 security: 일반
-status_updated: 2026-12-15
+status_updated: 2026-12-16
 ---
 
 # AI 설정 인덱스
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[Claude]] · [[ChatGPT 구독 절약]] · [[CLAUDE-문서-후보]]
+- 관련: [[Claude]] · [[ChatGPT 구독 절약]] · [[CLAUDE-문서-후보]] · [[ChatGPT 작동 방식·사용·확장 정리]]
 
 ## 1. 목적
 
@@ -24,7 +24,7 @@ status_updated: 2026-12-15
 | Claude Code | CLI/IDE/데스크톱 | `CLAUDE.md`(프로젝트/전역), `CLAUDE.local.md`, `.claude/CLAUDE.md`, `.claude/rules/`; `AGENTS.md`도 지원 | 세션 시작; 하위/경로별 규칙은 지연 로드 | 세션 시작/지연 로드 | `/context all`; 문서 기준/미검증 |
 | Codex | CLI/IDE | `AGENTS.md`(repo root→CWD), `~/.codex`, `AGENTS.override.md` | 디렉터리별 병합, 하위/나중 디렉터리 우선 | 자동 열거/주입 | 문서 기준/미검증 |
 | GitHub Copilot | GitHub/IDE/CLI/코드 리뷰 | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md`(`applyTo`), `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`(에이전트 지시) | 개인>저장소>조직, 관련 세트 모두 전달 | 저장소 전체/경로별 매칭 | 문서 기준/미검증 |
-| Gemini CLI | CLI/IDE? | `GEMINI.md`(`~/.gemini`, 워크스페이스/부모, JIT), `context.fileName`으로 `AGENTS.md` 등 지정 가능 | 전역→워크스페이스→JIT; 발견 파일 연결 | 매 프롬프트/JIT | 문서 기준/미검증 |
+| Gemini CLI | CLI/IDE? | `GEMINI.md`(`~/.gemini`, 워크스페이스/부모, JIT), `context.fileName`으로 `AGENTS.md` 등 지정 가능 | 전역→워크스페이스→JIT; 발견 파일 연결 | 매 프롬프트/JIT | 문서 기준/미검증 · [[Gemini 작동 방식·사용·확장 정리]] |
 | Windsurf | IDE/CLI? | `.windsurf/rules/*.md`, `global_rules.md`, `AGENTS.md` | 전역/워크스페이스/시스템, 규칙별 활성화 | 활성 모드별 | 문서 기준/미검증 |
 | Cline | IDE/CLI? | `.clinerules/`, `.cline/rules/`, `.cursorrules`, `.windsurfrules`, `AGENTS.md`/`~/.agents/AGENTS.md` | 작업 범위/조건부 규칙 | 매 요청/조건부 | 문서 기준/미검증 |
 | Aider | 터미널 | 자동 단일 md 없음. `CONVENTIONS.md` 등은 `/read`/`--read`로 명시 포함 | 사용자가 포함시킨 파일 | 명시적 포함 시 | 문서 기준/미검증 |
@@ -39,7 +39,7 @@ status_updated: 2026-12-15
 ### 소비자/웹 표면 (파일 아님)
 - Claude: Custom instructions/Projects/Memory(제공 시). 프로젝트 참조는 프로젝트, 지속 선호는 메모리.
 - ChatGPT: Custom instructions(전역)/Memory/Projects. 프로젝트 지침이 전역 지침을 덮어쓸 수 있음.
-- Gemini: Custom instructions/Memory(제공 시). 기능/적용 범위는 버전 확인.
+- Gemini: Custom instructions/Memory(제공 시). 기능/적용 범위는 버전 확인. · [[Gemini 작동 방식·사용·확장 정리]]
 - 모두 문서 기준/미검증; 실제 적용은 각 제품 UI/새 세션에서 확인.
 
 ## 3. 공통 표준과 어댑터
@@ -72,7 +72,7 @@ status_updated: 2026-12-15
 | 규칙 스택 (`AGENTS.md`/`CLAUDE.md`/rules/skills/agents) | Claude Code 프로젝트 | `AGENTS.md` + `CLAUDE.md` + `.claude/*` | 규칙 | 실험 | [[CLAUDE-문서-후보]] |
 | `/status` vs `/cost`, `ANTHROPIC_API_KEY` | Claude 구독 | CLI/계정 | 과금 | 실험 | [[Claude Code CLI 토큰 절약]] |
 | `Standard` 기본, `Fast`/`Ultrafast` | ChatGPT | 모델/속도 | 과금 | 실험 | [[ChatGPT 구독 절약]] |
-| `Projects`/custom instructions/memory | ChatGPT | 프로젝트/메모리 | 컨텍스트 | 실험 | [[ChatGPT 구독 절약]] |
+| `Projects`/custom instructions/memory | ChatGPT | 프로젝트/메모리 | 컨텍스트 | 실험 | [[ChatGPT 작동 방식·사용·확장 정리]] · [[ChatGPT 구독 절약]] |
 | 크레딧/자동 충전/만료 | ChatGPT | 계정/크레딧 | 과금 | 실험 | [[ChatGPT 구독 절약]] |
 
 ## 5. 기존 노트와의 관계
@@ -80,6 +80,8 @@ status_updated: 2026-12-15
 - [[Claude]] — Claude Code/CLAUDE.md 운영 폴더.
 - [[CLAUDE-문서-후보]] — Claude Code 전용 CLAUDE.md 템플릿/판단 기준.
 - [[ChatGPT 구독 절약]] — ChatGPT 구독 사용량/한도/크레딧.
+- [[ChatGPT 작동 방식·사용·확장 정리]] — ChatGPT 아키텍처/사용 팁/MCP/플러그인/스킬.
+- [[Gemini 작동 방식·사용·확장 정리]] — Gemini 앱/CLI/API/태스크/스킬/MCP/확장 정리.
 - [[Claude Code CLI 토큰 절약]] — CLI 실행/토큰/오픈소스 상세.
 - [[Hermes 토큰 사용량 절약]] — Hermes 자체 설정(이 인덱스의 AI 어댑터와 별개).
 
@@ -90,12 +92,23 @@ status_updated: 2026-12-15
 - 공통 기준선 `files/AGENTS.md` + 얇은 AI별 어댑터 구조. 독립 복사본을 늘리지 않는다.
 - 샘플은 문서 기준/미검증이다. 새 세션에서 로드/적용을 확인한 뒤 이 인덱스의 상태/검증 열에 기록한다.
 
-## 7. 출처
+## 7. 확장/플러그인/모델 중립
+
+- 확장/플러그인/툴은 도구/모델/버전/호스트별로 호환성/권한/비용이 다르다. 한 번에 하나, 출처/내용/비용 확인, 설치 전/후 테스트, 제거/롤백 경로를 확보한다.
+- 항상 로드되는 설정은 짧게, 필요할 때 로딩하는 확장을 우선한다. 공통 원문은 [[에이전트 위임과 검증]] 8절에 두고, 이 인덱스에는 AI별 로드/어댑터 매핑만 둔다.
+
+## 8. 출처
 
 - Claude Code Docs: Memory / Explore the .claude directory / CLI reference (2026-12-06 접근)
 - OpenAI Codex Prompting Guide / Introducing Codex (2026-12-06 접근)
+- OpenAI Help Center/Developers: ChatGPT capabilities/projects/custom instructions/memory/deep research/skills/plugins/MCP/model choice (2026-12-16 접근)
+- MCP: Architecture overview (2026-07-28 docs, 2026-12-16 접근)
+- 논문: GPT-4 Technical Report / Chain-of-Thought / ReAct / Toolformer (2026-12-16 접근)
 - GitHub Docs: Adding repository custom instructions for GitHub Copilot / Copilot CLI (2026-12-06 접근)
-- Gemini CLI: GEMINI.md / Manage context and memory / Configuration (2026-12-06 접근)
+- Gemini CLI: GEMINI.md / Manage context and memory / Configuration; Agent Skills / Extensions / MCP (2026-12-16 접근)
+- Gemini Apps: Skills / Tasks & workflows / Deep Research / Connected Apps / Privacy & Personal Intelligence (2026-12-16 접근)
+- Gemini API: Function calling / Interactions API / Remote MCP (2026-12-16 접근)
+- Gemini 2.5 report / Gemini family paper / Gemini 3-4 model cards (2026-12-16 접근)
 - Windsurf Docs: Memories & Rules (2026-12-06 접근)
 - Cline Docs: Rules (2026-12-06 접근)
 - Aider Docs: Specifying coding conventions / FAQ (2026-12-06 접근)

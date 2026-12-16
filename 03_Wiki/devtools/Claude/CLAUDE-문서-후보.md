@@ -3,13 +3,13 @@ created: 2026-12-06
 tags: [claude, claude-code, claude-md, hermes, rules, skills]
 status: 승인
 security: 일반
-status_updated: 2026-12-15
+status_updated: 2026-12-16
 ---
 
 # CLAUDE.md에 넣을 내용 후보
 
 - 상위 카테고리: [[Claude]]
-- 관련: [[Claude Code CLI 토큰 절약]] · [[에이전트 위임과 검증]] · [[AI 설정 인덱스]] · [[03_Wiki/devtools/Claude/samples/samples]] · [[모델 자기 검토와 검증]]
+- 관련: [[Claude Code CLI 토큰 절약]] · [[에이전트 위임과 검증]] · [[AI 설정 인덱스]] · [[03_Wiki/devtools/Claude/samples/samples]] · [[모델 자기 검토와 검증]] · [[하네스로-재설계-영상-적용-보고서]]
 
 > 이 문서는 Claude Code 전용이다. 다른 AI의 첫 읽기 파일/범위는 [[AI 설정 인덱스]]를 참고한다.
 
@@ -97,7 +97,7 @@ status_updated: 2026-12-15
 ## 7. 기존 샘플 판정 (2026-12-11)
 - L1 제목: 유지. 복사할 때 `[SAMPLE]`만 제거.
 - L3 SAMPLE 설명: `CLAUDE.md`에서 삭제. 사람/유지보수 안내는 노트로.
-- L6 "Read project instructions": 수정. "수정 대상 경로의 `.claude/rules/*`와 중첩 `AGENTS.md` 확인"으로 구체화.
+- L6 "프로젝트 지침 읽기": 수정. "수정 대상 경로의 `.claude/rules/*`와 중첩 `AGENTS.md` 확인"으로 구체화.
 - L7 테스트: 수정. "가장 좁은 타입체크/린트/테스트 + 공유/광범위 변경이면 전체 스위트".
 - L8 focused reads/greps: 유지.
 - L9 요약: 기준선 로드 시 삭제. `AGENTS.md`의 요약과 중복.
@@ -132,3 +132,19 @@ status_updated: 2026-12-15
 - 카파시 4원칙은 AI 무관 공통 작업 규칙이므로 기준선에 넣는 것이 적합. [[AGENTS.template]]와 `AI-지시-샘플/files/AGENTS.md`에 `## 작업 원칙` 5줄 적용 완료.
 - 보류: 두 `CLAUDE.md` 어댑터(얇은 유지), 65줄 전체 복제, 외부 설치.
 - 기준/검증/롤백: [[카파시-4원칙-적용-기준]]. 실제 런타임 미검증(문서 기준).
+
+## 13. 2026-12-16 하네스 영상 적용/보류
+- 출처: [[하네스로-재설계-영상-적용-보고서]] · 마일드코드 영상(2026-11-03).
+- 적용: [[AGENTS.template]]의 시크릿 문장을 코드/로그/에러 메시지/커밋까지 확장했다. "훅이 차단하면 우회하지 않는다" 1줄과 "되돌릴 수 없는 작업은 백업/사전 확인 없이 실행하지 않는다"를 경계에 추가했다.
+- 적용: `samples/hooks/block-destructive.py`에 보호 경로/커밋 전 스테이징 검사와 시크릿 패턴 검사를 추가했다. `settings.hooks.json`의 PreToolUse 매처를 `Bash|Edit|Write`로 넓히고, Stop 훅은 package.json에 typecheck가 있을 때만 실행한다. 훅 사유 메시지는 한국어다.
+- 보류: 새 스킬/서브에이전트는 실제로 2회 이상 반복된 뒤 만든다. 워크트리별 상시 에이전트는 팀/병렬 장기 작업 전엔 보류한다.
+- 충돌 점검: 기존 "비밀값/자격 증명 커밋 금지"는 중복 추가가 아니라 확장이다. "변경 최소화/범위 유지", "테스트 후 커밋", 200줄 제한과 모순되지 않는다. 훅은 샘플이며 전역/프로젝트 설정에 자동 적용되지 않는다.
+- 검증: `python3 -m py_compile`, `python3 -m json.tool`, 정상/시크릿/파괴적 커밋 테스트, 클린 세션 `/context all`, `/doctor`.
+
+## 14. 승인(적용 보류): 2026-12-16 스킬/플러그인 영상
+- 상태: 문서 승인. 적용/설치는 보류(AI 도구 결정 전). 결정 후 재검토.
+- 출처: [[스킬-플러그인-10개-영상-적용-보고서]] · 마일드코드 영상(2026-08-19).
+- 검토: `/doctor` + `/context all` 정기 점검. 미사용 확장/컨텍스트 비용/느린 훅/CLAUDE.md 축소 제안은 확인 후 적용.
+- 검토: `/deep-research`는 의사결정 전 조사, `/goal`은 검증 가능한 장기 작업, `/batch`는 독립적인 대규모 변경에만. `/goal` 평가 토큰/훅 의존, `/batch` git/worktree/토큰 비용 주의.
+- 참고만: gstack 54개 설치는 보류(명령/워크플로 참고), superpowers는 새 기능 1회 시험, remotion은 현재 비해당, Karpathy 스킬은 설치 대신 기존 4원칙 유지+출처 정정.
+- 충돌 점검: 새 스킬/서브에이전트/플러그인 설치 없음. 기존 200줄/최소 규칙/지침-강제 분리와 모순 없음. `/doctor`는 제안 후 확인, 자동 적용 아님.
