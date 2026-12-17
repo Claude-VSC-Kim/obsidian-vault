@@ -2,7 +2,7 @@
 created: 2026-11-25
 status: 승인
 security: 일반
-status_updated: 2026-12-11
+status_updated: 2026-12-16
 tags: [devtools, hermes, kanban]
 ---
 
@@ -85,6 +85,7 @@ hermes config set kanban.failure_limit 2              # 실패 2회면 중단
 
 - 라우팅: 카드 라벨/설명에 모드가 있으면 따르고, 없으면 pm이 위험/경계/모호성/독립성/검증 난이도로 판단한다.
 - 병렬은 독립적일 때만. 같은 파일 동시 수정 금지; 파일 소유권 분리 또는 워크트리 사용. 에이전트 팀은 워커 간 토론/조정이 필요할 때만.
+- pm이 main을 소유하고 dev/design/qa의 브랜치/worktree를 분리한다. 같은 파일/공유 상태는 순차/소유권 조정. 통합/머지/테스트는 pm/리드가 하고, worktree는 정리한다. 지원/기본값: [[하네스와-워크트리-지원-매트릭스]].
 
 ## 주의사항
 - 스크립트는 컨테이너 내부 경로를 `docker exec`으로 직접 적으므로, 컨테이너 내 `/opt/data/profiles/` 마운트가 정상이어야 한다.

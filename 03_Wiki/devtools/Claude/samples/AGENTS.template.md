@@ -29,6 +29,14 @@
 - 성공 기준을 검증 가능한 형태로 정의한다(예: 버그 재현 테스트 먼저→통과, 리팩터링 전후 테스트 통과). 통과할 때까지 반복하고, 여러 단계면 단계별 검증을 둔다.
 - 오타/한 줄 같은 자명한 작업은 묻지 말고 최소 변경으로 끝낸다.
 
+## 병렬 작업/git worktree
+- 리드/리프가 main을 소유하고 통합/머지/PR을 책임진다. 하위 에이전트가 각자 브랜치로 병렬 작업하면 같은 작업 디렉터리를 공유하지 않고 git worktree를 기본으로 한다. 브랜치만 분리해도 같은 디렉터리에서 동시 수정하면 격리되지 않는다.
+- 워크트리: 독립 파일/모듈, 동시 수정/장시간/격리된 테스트/리뷰. 읽기/요약/조사만이면 공유/서브에이전트로 충분할 수 있다. 같은 파일/공유 상태/순차 의존/모호한 요구면 순차/파일 소유권/통합 조정이 먼저다.
+- 시작/격리: `git worktree add <path> -b <branch> <start>`; 도구 지원 시 `--worktree`/`/worktree`/`hermes -w`. 최신 원격 기본 브랜치/명시 커밋으로 시작점을 고정한다. 각 워크트리에서 의존성/환경/훅/권한을 초기화하고, gitignore 파일/의존성 부재를 확인한다. DB/캐시/큐/시크릿/서비스/네트워크는 별도/순차다.
+- 운영/정리: 파일 소유권/브랜치/완료 기준/검증/충돌 정리. 검증/머지/PR 후 `git worktree remove`, 브랜치 정리, `git worktree prune`, 잔여/디스크 확인. dirty/미푸시는 보존한다.
+- 도구별: Claude `--worktree`/`isolation: worktree`; Gemini experimental `experimental.worktrees` + `--worktree`; Codex `--worktree`/`/worktree`(로컬, 서브에이전트 격리 확인); Hermes `hermes -w`/config/`/worktree`, `delegation.worktree_isolation: true`. 일반 웹 챗/앱은 저장소 없으면 해당 없음. 세부: [[하네스와-워크트리-지원-매트릭스]].
+- 한계: worktree는 충돌/토큰/디스크/PR 비용을 없애지 않는다. 버전/실험 상태/플래그를 확인한다.
+
 ## 경계
 - 금지 경로/영역: `<paths/areas>`.
 - 보안/개인정보/데이터 제약: `<...>`.

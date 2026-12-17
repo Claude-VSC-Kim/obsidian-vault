@@ -82,6 +82,7 @@ status_updated: 2026-12-16
 - [[ChatGPT 구독 절약]] — ChatGPT 구독 사용량/한도/크레딧.
 - [[ChatGPT 작동 방식·사용·확장 정리]] — ChatGPT 아키텍처/사용 팁/MCP/플러그인/스킬.
 - [[Gemini 작동 방식·사용·확장 정리]] — Gemini 앱/CLI/API/태스크/스킬/MCP/확장 정리.
+- [[하네스와-워크트리-지원-매트릭스]] — 하네스/CLI/데스크톱 워크트리 지원/병렬 작업 규칙.
 - [[Claude Code CLI 토큰 절약]] — CLI 실행/토큰/오픈소스 상세.
 - [[Hermes 토큰 사용량 절약]] — Hermes 자체 설정(이 인덱스의 AI 어댑터와 별개).
 
@@ -111,4 +112,4 @@ status_updated: 2026-12-16
 - Gemini 2.5 report / Gemini family paper / Gemini 3-4 model cards (2026-12-16 접근)
 - Windsurf Docs: Memories & Rules (2026-12-06 접근)
 - Cline Docs: Rules (2026-12-06 접근)
-- Aider Docs: Specifying coding conventions / FAQ (2026-12-06 접근)
+- 하네스/워크트리: Claude Code Worktrees, Gemini CLI Git Worktrees, ChatGPT Learn Worktrees/Codex CLI, Hermes CLI/Delegation/Configuration, Git worktree (2026-12-16 접근)
