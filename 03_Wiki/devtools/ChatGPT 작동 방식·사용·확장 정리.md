@@ -1,7 +1,7 @@
 ---
 created: 2026-12-16
 tags: [chatgpt, openai, architecture, mcp, plugins, skills, usage]
-status: 승인 대기
+status: 승인
 security: 일반
 status_updated: 2026-12-16
 ---
