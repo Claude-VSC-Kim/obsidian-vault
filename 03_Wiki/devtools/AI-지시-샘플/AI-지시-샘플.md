@@ -68,6 +68,11 @@ status_updated: 2026-12-15
 - `claude-rule-kit/templates/AGENTS.md`/`CLAUDE.md`, 볼트 `Claude/samples/AGENTS.template.md`/`CLAUDE.template.md`도 같은 기준선 반영.
 - 실제 AI/CLI 로드/적용은 미검증(문서 기준/미검증).
 
+## 2026-12-17 PR 처리 주체
+- PR 생성/갱신/리뷰 조정/병합/충돌 해결/롤백은 위임 상위 에이전트(통합 리드/디스패처)만 처리한다. 작업자는 코드/수정/재푸시/보고까지. 작업자는 PR 병합/롤백을 하지 않는다.
+- PR 오류/버그로 병합 불가하면 상위 에이전트가 작업자에게 PR 반환 패킷(PR 번호/실패 체크/에러/기대/범위/제약)을 보내고, 작업자는 수정/재푸시 후 보고한다. 상위 에이전트가 재검증/재처리한다. 범위 밖이면 재배정/에스컬레이션.
+- `files/AGENTS.md`는 보호된 에이전트 지시 파일이라 직접 수정이 거부됨(수동 반영/승인 필요). 다른 샘플/키트/노트에는 위 규칙 반영.
+
 ## 주의
 
 - `AGENTS.md`는 널리 지원되지만 만능이 아니다. Copilot 저장소 전체 Chat은 `copilot-instructions.md`, Claude Code는 `.claude/rules/`, Windsurf/Cline은 규칙 디렉터리를 별도로 봐야 한다.
