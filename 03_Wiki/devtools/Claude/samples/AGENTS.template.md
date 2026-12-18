@@ -36,6 +36,7 @@
 - 운영/정리: 파일 소유권/브랜치/완료 기준/검증/충돌 정리. 검증/머지/PR 후 `git worktree remove`, 브랜치 정리, `git worktree prune`, 잔여/디스크 확인. dirty/미푸시는 보존한다.
 - 병합은 브랜치/범위 소유자 우선. 교차 통합/충돌/릴리스/보호 main만 리드/전담 integrator. pm이 디스패처면 일상 병합을 매번 호출하지 말고 `merge-ready`/원장을 사용한다.
 - 도구별: Claude `--worktree`/`isolation: worktree`; Gemini experimental `experimental.worktrees` + `--worktree`; Codex `--worktree`/`/worktree`(로컬, 서브에이전트 격리 확인); Hermes `hermes -w`/config/`/worktree`, `delegation.worktree_isolation: true`. 일반 웹 챗/앱은 저장소 없으면 해당 없음. 세부: [[하네스와-워크트리-지원-매트릭스]].
+- 다른 상위 에이전트가 작업을 시작할 때: 그 에이전트가 브랜치 생성자/소유자가 되어 브랜치+워크트리로 시작한다. 부모는 병렬 완료를 기다린 뒤 소유자에게 병합을 호출하고, 소유자가 비활성/권한 없으면 리드/전담 integrator로 넘긴다.
 - 한계: worktree는 충돌/토큰/디스크/PR 비용을 없애지 않는다. 버전/실험 상태/플래그를 확인한다.
 
 ## 경계

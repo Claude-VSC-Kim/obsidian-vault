@@ -62,6 +62,12 @@ status_updated: 2026-12-15
 - [[AGENTS.template]]와 `AI-지시-샘플/files/AGENTS.md`의 `## 작업 원칙`에 4원칙+자명 예외 5줄 적용 완료.
 - 어댑터/65줄 복제/외부 설치는 보류. 기준/검증/롤백: [[카파시-4원칙-적용-기준]].
 
+## 2026-12-17 AI 첫 읽기 문서
+- `files/AGENTS.md`에 `## 작업 시작/병렬/병합` 추가: 브랜치 생성+워크트리 분리 → 페르소나/모델별 병렬 → 병합/검증 → PR → 워크트리 정리.
+- `files/claude/CLAUDE.md`/`files/gemini/GEMINI.md`는 `../AGENTS.md`의 절차를 따르도록 링크.
+- `claude-rule-kit/templates/AGENTS.md`/`CLAUDE.md`, 볼트 `Claude/samples/AGENTS.template.md`/`CLAUDE.template.md`도 같은 기준선 반영.
+- 실제 AI/CLI 로드/적용은 미검증(문서 기준/미검증).
+
 ## 주의
 
 - `AGENTS.md`는 널리 지원되지만 만능이 아니다. Copilot 저장소 전체 Chat은 `copilot-instructions.md`, Claude Code는 `.claude/rules/`, Windsurf/Cline은 규칙 디렉터리를 별도로 봐야 한다.
