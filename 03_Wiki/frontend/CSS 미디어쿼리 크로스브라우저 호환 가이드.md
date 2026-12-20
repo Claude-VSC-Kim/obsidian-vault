@@ -192,7 +192,7 @@ status_updated: 2026-12-07
 | `:has()` 스타일이 안 씀 | 구 브라우저 미지원 | JS로 class/attribute 설정 fallback |
 | Media query range syntax가 무시됨 | Chrome <104, Safari <16.4 | `min-width`/`max-width` 레거시 문법 사용 |
 
-## QA 체크리스트
+## 최종 검수 체크리스트
 
 1. 지원 브라우저 매트릭스 정의 (예: Chrome 104+, Safari 16.4+, Firefox 102+)
 2. 미디어쿼리 문법이 매트릭스와 일치하는지 확인 (range vs legacy)

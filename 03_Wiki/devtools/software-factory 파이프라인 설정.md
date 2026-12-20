@@ -31,7 +31,7 @@ tags: [devtools, hermes, kanban]
 | designer | PRD/AC 기반 유저 플로우/UX/디자인 토큰/상태별 화면을 `DESIGN_SPEC.md`로 설계. 앱 코드는 명시적 위임 시 최소 수정 | - |
 | architect | 복잡한 설계/트레이드오프에서 기술 스택/시스템 구조/작업 분해 제안. 단순 작업에서는 생략 가능 | - |
 | dev | 위임된 범위의 구현, 테스트/빌드 증거 남김. 범위 확장 금지 | `delegation.max_concurrent_children 3` |
-| qa | PRD AC/DESIGN_SPEC 독립 검증, 결함 리포트/반려. 제품 소스 수정 금지 | - |
+| qa | pm이 모든 병합/작업 완료 후 호출. PRD/AC/ARCHITECTURE/TECH_STACK/설계 구조 대비 구현, 논리 버그, E2E 확인. 결함 리포트/반려. 소스 수정 금지. 개발자/디자이너 자기 검수와 디자인 선택을 대체하지 않는다. | - |
 
 ## 2~3단계 — SOUL.md 작성
 각 프로필의 `/opt/data/profiles/<이름>/SOUL.md`를 heredoc으로 직접 적기. 공통 구조:
@@ -46,8 +46,8 @@ tags: [devtools, hermes, kanban]
 - **designer**: 기본적으로 앱 코드 수정 금지. 명시적 위임이 있는 최소 설정/문서 수정만. 범위 확장/구현 범위 침범 금지.
 - **architect**: 복잡한 설계/트레이드오프에 참여, 단순 작업에서는 생략 가능. 오버엔지니어링/비즈니스 로직 전체 구현 금지.
 - **dev**: 위임된 범위만 구현. 범위 밖 수정 금지. 테스트/빌드 증거 없이 완료 보고 금지. 비밀키 하드코딩 금지.
-- **qa**: 독립 검증. 제품 소스 수정 금지. pm 직접 구현도 표준/복잡/고위험은 별도 검증. 실패 시 반려.
-- QA 시점: QA는 작업 완료 후 별도 단계. 작업 중 테스트는 구현 확인용(빌드/린트/타입/범위 단위/회귀)이고 QA가 아니다. QA는 목표/AC/DESIGN_SPEC 기반 독립 실행, 결함 리포트/반려, 소스 수정 금지. 저위험은 정식 QA 생략 가능해도 최종 diff/AC/핵심 회귀 확인은 남긴다.
+- **qa**: pm이 모든 병합/작업 완료 후 호출하는 독립 검증 프로필. PRD/AC/ARCHITECTURE/TECH_STACK/설계 구조 대비 구현, 논리 버그, E2E를 확인한다. 제품 소스 수정 금지. 개발자/디자이너 자기 검수와 디자인 선택을 대체하지 않는다. 실패 시 반려.
+- qa 프로필 시점: 작업 중 테스트는 구현 확인용이고 qa 프로필 호출이 아니다. qa 프로필은 pm이 모든 병합/작업 완료 후 호출한다. 저위험은 qa 프로필 생략 가능해도 최종 diff/AC/핵심 회귀 확인은 남긴다.
 - 각 SOUL.md에 Kanban 규칙 포함: `kanban_show` → 진행 `kanban_comment` → 완료 `kanban_complete`, 확인 필요 `kanban_block`, 결함 시(qa) `kanban_request_changes`.
 - 작업 모드: 카드에 `light`/`standard`/`complex` 표시가 있으면 따르고, 없으면 pm이 판단한다. 병렬은 독립적일 때만, 파일 소유권/워크트리를 분리한다.
 
@@ -80,7 +80,7 @@ hermes config set kanban.failure_limit 2              # 실패 2회면 중단
 ## 작업 모드
 | 모드 | 판단 기준 | 흐름 |
 |---|---|---|
-| 라이트 | 단일 파일/저위험/명확한 AC/빠른 피드백 | pm 직접 → 문서 확인 → 구현 → 구현 확인용 좁은 테스트/린트/타입체크 → 보고. QA는 완료 후 별도; 저위험이면 정식 QA 생략 가능해도 최종 diff/AC/핵심 회귀 확인은 유지 |
+| 라이트 | 단일 파일/저위험/명확한 AC/빠른 피드백 | pm 직접 → 문서 확인 → 구현 → 구현 확인용 좁은 테스트/린트/타입체크 → 보고. qa 프로필은 pm이 모든 병합/작업 완료 후 호출; 저위험이면 호출 생략 가능해도 최종 diff/AC/핵심 회귀 확인은 유지 |
 | 표준 | 여러 파일/기능/일부 설계 | pm 계획 → (필요 시) designer/architect → dev → pm 통합 → qa |
 | 복잡 | 다중 모듈/데이터/보안/마이그레이션/독립 병렬 | pm 계획 → architect/designer → dev 독립 워크스트림/워크트리 → pm 통합 → qa/리뷰 |
 
@@ -93,7 +93,7 @@ hermes config set kanban.failure_limit 2              # 실패 2회면 중단
 - 재실행 시 기존 프로필은 설명 갱신만 되고 SOUL.md·스킬은 덮어쓰인다(파괴적 재실행 가능).
 - 파이프라인 운영 시 각 단계 완료 후 개발자님 리뷰 게이트 적용 권장
   ([[04_Archive/레슨런드/kanban-파이프라인-리뷰게이트-누락]]).
-- PM 직접 작업도 구현 확인 테스트/증거와 QA를 구분한다. 브랜치/비밀·프로덕션 금지 규칙을 따른다.
+- PM 직접 작업도 구현 확인 테스트/증거와 qa 프로필 호출을 구분한다. 브랜치/비밀·프로덕션 금지 규칙을 따른다.
 - 2026-12-11 적용: 프로필 5개 SOUL/profile.yaml, setup_factory.sh/노트 갱신. 빈 보드 백업(`/opt/data/cache/software-factory-board-backup-20261211-173012`) 후 보드 설명 새 문구로 재생성/확인. 이 도구 셸은 Docker 소켓 접근 불가로 컨테이너 exec는 미확인; Hermes CLI 새 세션/라이트·복잡 카드 실행은 확인.
 - 2026-12-15: `setup_factory.sh`가 실행 환경 자동 감지(컨테이너 직접/호스트 docker exec), `--check`/`--profile-pr` 지원. `profile-pr` 스킬/스크립트를 각 프로필에 설치해 `<profile>/<task>` 브랜치 + draft PR 자동화. main/다른 프로필 브랜치 가드와 실제 PR 미생성 상태는 데일리에 기록.
 

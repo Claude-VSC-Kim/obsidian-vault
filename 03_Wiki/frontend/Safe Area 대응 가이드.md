@@ -128,7 +128,7 @@ ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
 | iPad Pro / Air / mini | 24pt | 20pt | Home indicator |
 | Pixel 9 / Galaxy S24 | 48pt | 24pt | Punch hole |
 
-## QA 체크리스트 (향후 파이프라인 반영)
+## 최종 검수 체크리스트 (향후 파이프라인 반영)
 
 1. `viewport-fit=cover` meta 태그 존재 확인 (웹앱)
 2. 4방향 inset 모두 padding/margin으로 적용 확인
