@@ -148,7 +148,7 @@ tags: [hermes, docker, wsl2, architecture, migration]
 - `/home/byja3n/hermes-workspace/native/README.md`
 - `cutover.sh`, `rollback.sh`, `hermes-gateway.service`, `install-service.sh`
 - 설치됨: `/home/byja3n/.config/systemd/user/hermes-gateway.service` (inactive/disabled, linger enabled)
-- ExecStart/ExecStop: `/home/byja3n/.local/bin/hermes` (symlink → `.venv/bin/hermes`)
+- ExecStart/ExecStop: `/home/byja3n/.local/bin/hermes` (PM launcher; `hermes doctor --fix` 후 regular file)
 - `HERMES_HOME=/home/byja3n/.hermes`, `OBSIDIAN_VAULT_PATH=/mnt/c/Users/Administrator/Documents/Hermes_vault`, 포트 9119/8642
 - 커밋: vault `98cf673` (`default/wsl-hermes-native-2026-12-22`), compose `095bfbb`/ `88f164f` (같은 브랜치)
 
@@ -174,9 +174,10 @@ tags: [hermes, docker, wsl2, architecture, migration]
 
 ### 2026-12-22 롤백 분석/수정
 - 원인: 컷오버 대기 루프가 9119에서 200만 허용했는데 실제 응답은 302(리다이렉트), 8642는 404. 네이티브 게이트웨이는 정상 기동/Telegram 연결 상태였으므로 롤백은 false positive.
-- 수정: web 2xx/3xx, api 2xx/401/403/404/405 허용. 실패 시 rollback.sh에 reason 전달; rollback 로그에 reason, 최신 백업, 서비스 상태, 저널, 컷오버 로그, 리스너 기록.
+- 수정: web 2xx/3xx, api 2xx/401/403/404/405 허용. 실패 시 rollback.sh에 reason 전달; rollback은 네이티브 stop/disable 후 로그에 reason, 최신 백업, 서비스 상태, 저널, 컷오버 로그, 리스너 기록.
 - 검증: 현재 컨테이너 302/404에 고정 로직 READY, rollback 샌드박스에 reason/컨텍스트 기록 확인.
 - doctor: `hermes doctor --fix`로 `.local/bin/hermes`를 PM launcher(regular file)로 교체; broken symlink 경고 해소. 남은 경고는 선택 API 키 미설정(치명적 아님).
+- cutover: doctor를 `/home/byja3n/.local/bin/hermes` 절대 경로로 호출해 PATH 의존성 제거.
 - 백업 `final-20261222-151745` SHA256 OK (6.5GB).
 - 관찰: `stored identity mismatch` 경고는 로컬 세션 레시트 핸드오프 관련 부팅 휴리스틱 경고; 롤백 원인 아님. 다음 컷오버 후 지속 여부 확인.
 - 다음: `./cutover.sh`를 에이전트 세션 밖 WSL 터미널에서 재실행. 롤백 로그에 reason이 남음.
