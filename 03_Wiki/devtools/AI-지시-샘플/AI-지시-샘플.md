@@ -3,7 +3,7 @@ created: 2026-12-06
 tags: [ai, instructions, samples, adapters]
 status: 승인
 security: 일반
-status_updated: 2026-12-20
+status_updated: 2026-12-23
 ---
 
 # AI 지시 샘플
@@ -26,21 +26,21 @@ status_updated: 2026-12-20
 
 ## 파일 지도
 
-| 샘플 경로 | AI/표면 | 역할 | 검증 |
-|---|---|---|---|
-| `files/AGENTS.md` | Codex CLI/IDE, Claude Code, Gemini CLI(설정 시), Copilot 에이전트, Windsurf/Cline 등 | 공통 기준선 | 문서 기준/미검증 |
-| `files/claude/CLAUDE.md` | Claude Code CLI/IDE | Claude 전용 어댑터 | 문서 기준/미검증 |
-| `../Claude/samples/` | Claude Code CLI/IDE | 규칙/어댑터/스킬/서브에이전트/훅 샘플 | 문서 기준/미검증 |
-| `files/copilot/.github/copilot-instructions.md` | GitHub/IDE Copilot | 저장소 전체 지시 | 문서 기준/미검증 |
-| `files/copilot/.github/instructions/example.instructions.md` | Copilot 경로별 | `applyTo` 경로 규칙 | 문서 기준/미검증 |
-| `files/gemini/GEMINI.md` | Gemini CLI | 컨텍스트 파일 | 문서 기준/미검증 |
-| `files/openai/ChatGPT instructions.md` | ChatGPT 웹/앱 | 프로젝트 규칙 템플릿(전역 미사용)/프로젝트·메모리 매핑 | 문서 기준/미검증 |
-| `files/windsurf/.windsurf/rules/base.md` | Windsurf IDE/CLI | 규칙 파일/활성화 모드 | 문서 기준/미검증 |
-| `files/cline/.clinerules/base.md` | Cline IDE/CLI | 조건부 규칙(`paths:`) | 문서 기준/미검증 |
-| `files/aider/CONVENTIONS.md` | Aider 터미널 | 명시적 포함 컨벤션 | 문서 기준/미검증 |
-| `files/cursor/.cursor/rules/base.mdc` | Cursor IDE/CLI/Cloud | 프로젝트 규칙(`.mdc`/frontmatter) | 문서 기준/미검증 |
-| `files/roo/.roo/rules/base.md` | Roo Code IDE/CLI | 워크스페이스 규칙 디렉터리 | 문서 기준/미검증 |
-| `files/continue/.continue/rules/base.md` | Continue IDE/CLI | 프로젝트 규칙(렉시코딕) | 문서 기준/미검증 |
+| 샘플 경로                                                        | AI/표면                                                                        | 역할                              | 검증        |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------- | --------- |
+| `files/AGENTS.md`                                            | Codex CLI/IDE, Claude Code, Gemini CLI(설정 시), Copilot 에이전트, Windsurf/Cline 등 | 공통 기준선                          | 문서 기준/미검증 |
+| `files/claude/CLAUDE.md`                                     | Claude Code CLI/IDE                                                          | Claude 전용 어댑터                   | 문서 기준/미검증 |
+| `../Claude/samples/`                                         | Claude Code CLI/IDE                                                          | 규칙/어댑터/스킬/서브에이전트/훅 샘플           | 문서 기준/미검증 |
+| `files/copilot/.github/copilot-instructions.md`              | GitHub/IDE Copilot                                                           | 저장소 전체 지시                       | 문서 기준/미검증 |
+| `files/copilot/.github/instructions/example.instructions.md` | Copilot 경로별                                                                  | `applyTo` 경로 규칙                 | 문서 기준/미검증 |
+| `files/gemini/GEMINI.md`                                     | Gemini CLI                                                                   | 컨텍스트 파일                         | 문서 기준/미검증 |
+| `files/openai/ChatGPT instructions.md`                       | ChatGPT 웹/앱                                                                  | 프로젝트 규칙 템플릿(전역 미사용)/프로젝트·메모리 매핑 | 문서 기준/미검증 |
+| `files/windsurf/.windsurf/rules/base.md`                     | Windsurf IDE/CLI                                                             | 규칙 파일/활성화 모드                    | 문서 기준/미검증 |
+| `files/cline/.clinerules/base.md`                            | Cline IDE/CLI                                                                | 조건부 규칙(`paths:`)                | 문서 기준/미검증 |
+| `files/aider/CONVENTIONS.md`                                 | Aider 터미널                                                                    | 명시적 포함 컨벤션                      | 문서 기준/미검증 |
+| `files/cursor/.cursor/rules/base.mdc`                        | Cursor IDE/CLI/Cloud                                                         | 프로젝트 규칙(`.mdc`/frontmatter)     | 문서 기준/미검증 |
+| `files/roo/.roo/rules/base.md`                               | Roo Code IDE/CLI                                                             | 워크스페이스 규칙 디렉터리                  | 문서 기준/미검증 |
+| `files/continue/.continue/rules/base.md`                     | Continue IDE/CLI                                                             | 프로젝트 규칙(렉시코딕)                   | 문서 기준/미검증 |
 
 ## 사용 절차
 
@@ -82,6 +82,24 @@ status_updated: 2026-12-20
 - 전역 Custom instructions/Memory 미사용, Project instructions/파일만.
 - Git/GitHub은 외부 실행자/권한 전제; Codex/CLI 개발 미사용.
 - 자세한 템플릿/절차는 [[ChatGPT 프로젝트 규칙 템플릿]] 참조.
+
+## 2026-12-23 QA/디버깅 도구 기준선
+- `files/AGENTS.md`의 `## 경계` 위에 QA/디버깅 도구 섹션을 추가했다: 웹은 Playwright CLI+스킬, 앱은 Maestro, MCP/브라우저 자동화는 탐색/실패 분석만.
+- iOS/맥 장비가 없는 전제를 명시: iOS 실기기/시뮬레이터는 범위에서 빼고 QA 리포트에 미테스트/제외로 남긴다.
+- `files/AGENTS.qa-update.template.md`는 동일 문구의 적용 템플릿으로 남겼다. 실제 로드/적용은 미검증.
+
+## 2026-12-23 규칙 파일 최소화/공식 문서 3회 검토
+- `files/AGENTS.md` 67→58, `Claude/samples/AGENTS.template.md` 67→66: `검토 범위`/3-pass, `토큰/맥락`, 긴 PR 반환 패킷/검증 프로필 설명 축약.
+- `files/claude/CLAUDE.md` 17→16, `files/gemini/GEMINI.md` 16→14, `Claude/samples/CLAUDE.template.md` 12 유지. 공통은 규칙/명령/경계/검증만, 어댑터는 차이만 남김.
+- 공식 확인: Claude Best practices/Memory, changelog 2.1.277 AGENTS.md 대체 로드/2.1.354 `CLAUDE_CONFIG_DIR`·`omitClaudeMd`·symlink, Opus 5.6은 모델/마이그레이션(규칙 파일 문법 변경 아님), AGENTS.md spec.
+- 3회 검토/삭감표/남은 위험은 [[규칙 파일 최소화-2026-12-23]]에 기록. 실제 `claude` 런타임/로드/프롬프트 감사는 미검증.
+
+## 2026-12-23 ChatGPT/기타 어댑터 점검
+- `files/openai/ChatGPT instructions.md` 49→30: Project instructions 범위/작업 원칙/Git·GitHub 실행자 분리/금지/검증만 남기고 중복 설명 축약. 다른 어댑터는 5~12줄/기준선 참조라 수정하지 않음.
+- `files/AGENTS.md`/`AGENTS.template.md`의 “마무리 전 가장 좁은 관련 테스트” 문구는 코드/설정/실행 변경 시로 한정하고, 결과물만이면 요구사항 매핑/기대·실제/커버리지/리포트 형식 검증으로 조정.
+- `files/AGENTS.md`/`AGENTS.template.md`에 `## 검증` 절을 명시: 코드 변경 시 구현 확인 검증, 결과물만이면 결과물 기준/실행 주체 별도, 증거 없는 “통과” 금지. CLAUDE 어댑터에도 같은 단서.
+- Copilot/Windsurf/Cline/Cursor/Roo/Continue/Aider는 이미 5~12줄/기준선 참조라 수정하지 않음. 필요하면 같은 룰 테스트 적용.
+- 공식 문서 기준은 위와 동일; ChatGPT는 파일 자동 로드가 아니라 Project instructions/메모리 매핑이라는 점 유지.
 
 ## 주의
 

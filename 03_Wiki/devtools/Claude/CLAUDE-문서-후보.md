@@ -3,7 +3,7 @@ created: 2026-12-06
 tags: [claude, claude-code, claude-md, hermes, rules, skills]
 status: 승인
 security: 일반
-status_updated: 2026-12-16
+status_updated: 2026-12-23
 ---
 
 # CLAUDE.md에 넣을 내용 후보
@@ -152,6 +152,14 @@ status_updated: 2026-12-16
 - 적용: 3-pass 검토는 Hermes 전용이며 다른 AI 모델에는 적용하지 않음을 명시.
 - 적용: 작업자 브랜치 구현 확인(린트/포맷/타입/빌드/코드 감사 + 필요 시 범위 단위/회귀) → 실패 시 같은 브랜치 수정/재작업/재검증 → 통과 전 PR 금지. PR 단계에서 별도 검증 호출 없음.
 - 적용: 병합 후 필요시 사용자 직접 또는 검증 프로필/에이전트(스킬/MCP)가 전체/지시 영역을 검증/보고. 수정은 작업자/소유자가 한다. 저위험은 생략 가능해도 최종 diff/AC/핵심 회귀 확인 유지.
-- 적용: 내부 문서/이미지/에셋은 상대 경로, 외부 URL은 절대 주소. 배포 루트=URL 루트 1:1, 설치 폴더 하나 후 원래 구조 복사, 파일 경로 수정 없음. 평탄화/절대 파일시스템 경로/URL 구조와 다른 배포 디렉터리 금지.
+- 적용: 내부 문서/이미지/에셋은 상대 경로, 외부 URL은 절대 주소. 배포 루트=URL 루트 1:1, 설치 폴더 하나 후 원래 구조 복사, 파일 경로 수정 없음. 평탄화/절대 파일 경로/URL 구조와 다른 배포 디렉터리 금지.
 - 범위: `AGENTS`/`CLAUDE` 템플릿과 AI-지시-샘플 사본, PR/병합 규칙, 코딩/위임 노트를 같은 기준으로 동기화.
 - 검증: 옛 “PR 전 QA”/“QA 통과 후 병합” 문구 제거 확인, 새 문구 존재 확인, 링크/마크다운 확인.
+
+## 16. 2026-12-23 규칙 파일 최소화/공식 문서 3회 검토
+- `files/AGENTS.md` 67→58, `AGENTS.template.md` 67→66: `검토 범위`/3-pass, `토큰/맥락`, 긴 PR 반환 패킷/검증 프로필 설명 축약.
+- `files/claude/CLAUDE.md` 17→16, `files/gemini/GEMINI.md` 16→14, `CLAUDE.template.md` 12 유지. 공통은 규칙/명령/경계/검증만, 어댑터는 차이만.
+- `files/openai/ChatGPT instructions.md` 49→30: Project instructions 범위/작업 원칙/Git·GitHub 실행자 분리/금지/검증만 남기고 중복 설명 축약. 다른 어댑터는 5~12줄/기준선 참조라 수정하지 않음.
+- `files/AGENTS.md`/`AGENTS.template.md`에 `## 검증` 절 추가: 코드 변경 시 구현 확인 검증, 결과물만이면 결과물 기준/실행 주체 별도, 증거 없는 “통과” 금지. CLAUDE 어댑터에도 같은 단서.
+- 공식 확인: Claude Best practices/Memory, changelog 2.1.277 AGENTS.md 대체 로드/2.1.354 `CLAUDE_CONFIG_DIR`·`omitClaudeMd`·symlink, Opus 5.6은 모델/마이그레이션(규칙 파일 문법 변경 아님), AGENTS.md spec.
+- 3회 검토/삭감표/남은 위험은 [[규칙 파일 최소화-2026-12-23]]에 기록. 실제 `claude` 런타임/로드/프롬프트 감사는 미검증.

@@ -1,7 +1,7 @@
 ---
-status: 승인 대기
+status: 승인
 security: 일반
-status_updated: 2026-12-22
+status_updated: 2026-12-23
 ---
 
 # 개발 도구 — Hermes/모바일 개발 운영
@@ -44,4 +44,5 @@ status_updated: 2026-12-22
 - [[빌드-중간-화면-확인]] — 빌드 중 화면 확인 경로(네이티브 arm64/웹 nginx+호스트) 결정/검증/롤백
 - [[Android-빌드-툴체인-호환성]] — Gradle/AGP/Kotlin/SDK 설치 버전과 호환 기준/스모크 빌드 결과/AGP별 권장
 - [[안드로이드-QA-환경-세션-요약]] — 2026-12-21 adb/툴체인/웹 프리뷰/빌드 결정 세션 요약
+- [[PRD QA 항목 자동 제작과 Playwright·Maestro 운영]] — PRD→QA 항목→Playwright/Maestro 실행→프로젝트 md 리포트, iOS/맥 제외 전제/3회 검토
 - [[Docker-제거-검토]] — Docker/WSL2 네이티브 전환 검토, 현재 네이티브 운영/문서 갱신 이력
