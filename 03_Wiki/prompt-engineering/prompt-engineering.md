@@ -1,7 +1,7 @@
 ---
 status: 승인
 security: 일반
-status_updated: 2026-12-11
+status_updated: 2026-12-20
 ---
 
 # 프롬프트 엔지니어링 — 검색/작성/출처
@@ -28,4 +28,4 @@ status_updated: 2026-12-11
 - 빌드/배포: [[빌드 규칙]]
 - 기획: [[기획 규칙]]
 - 디자인: [[디자인 규칙]]
-- 에이전트 규칙: [[CLAUDE-문서-후보]] · [[03_Wiki/devtools/Claude/samples/samples]]
+- 에이전트 규칙: [[CLAUDE-문서-후보]] · [[03_Wiki/devtools/Claude/samples/samples]] · [[AI 설정 인덱스]] · [[AI 규칙 모델 중립 기준]]

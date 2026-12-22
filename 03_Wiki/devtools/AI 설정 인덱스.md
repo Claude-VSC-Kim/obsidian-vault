@@ -3,13 +3,13 @@ created: 2026-12-06
 tags: [ai, instructions, agents-md, settings, index]
 status: 승인
 security: 일반
-status_updated: 2026-12-16
+status_updated: 2026-12-20
 ---
 
 # AI 설정 인덱스
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[Claude]] · [[ChatGPT 구독 절약]] · [[CLAUDE-문서-후보]] · [[ChatGPT 작동 방식·사용·확장 정리]]
+- 관련: [[Claude]] · [[ChatGPT 구독 절약]] · [[CLAUDE-문서-후보]] · [[ChatGPT 작동 방식·사용·확장 정리]] · [[AI 규칙 모델 중립 기준]]
 
 ## 1. 목적
 
@@ -38,13 +38,13 @@ status_updated: 2026-12-16
 
 ### 소비자/웹 표면 (파일 아님)
 - Claude: Custom instructions/Projects/Memory(제공 시). 프로젝트 참조는 프로젝트, 지속 선호는 메모리.
-- ChatGPT: Custom instructions(전역)/Memory/Projects. 프로젝트 지침이 전역 지침을 덮어쓸 수 있음.
+- ChatGPT: Project instructions/Projects/Memory(필요 시). 이 운용은 전역 Custom instructions/Memory를 쓰지 않음. 프로젝트 지침이 전역을 덮어쓸 수 있으나 전역을 쓰지 않음.
 - Gemini: Custom instructions/Memory(제공 시). 기능/적용 범위는 버전 확인. · [[Gemini 작동 방식·사용·확장 정리]]
 - 모두 문서 기준/미검증; 실제 적용은 각 제품 UI/새 세션에서 확인.
 
 ## 3. 공통 표준과 어댑터
 
-- 공통 기준: `AGENTS.md`는 Codex, Claude Code, Gemini CLI(설정 시), Copilot 에이전트 지시, Windsurf/Cline 등에서 지원된다. 프로젝트 공통 계약/규칙의 출발점으로 쓴다.
+- 공통 기준 원문은 [[AI 규칙 모델 중립 기준]]. `AGENTS.md`는 Codex, Claude Code, Gemini CLI(설정 시), Copilot 에이전트 지시, Windsurf/Cline 등에서 지원된다. 프로젝트 공통 계약/규칙의 출발점으로 쓴다.
 - 예외: Copilot 저장소 전체 Chat은 `.github/copilot-instructions.md`가 필요하고, Claude Code는 `.claude/rules/`로 경로별 규칙을 분리할 수 있으며, Windsurf/Cline은 규칙 디렉터리의 활성화/조건부 메커니즘을 쓴다. Aider는 자동 로드가 아니라 명시 포함이다.
 - 어댑터 규칙:
   1. AI/도구 확정 → 첫 읽기 파일/범위/우선순위 확인.
@@ -72,7 +72,7 @@ status_updated: 2026-12-16
 | 규칙 스택 (`AGENTS.md`/`CLAUDE.md`/rules/skills/agents) | Claude Code 프로젝트 | `AGENTS.md` + `CLAUDE.md` + `.claude/*` | 규칙 | 실험 | [[CLAUDE-문서-후보]] |
 | `/status` vs `/cost`, `ANTHROPIC_API_KEY` | Claude 구독 | CLI/계정 | 과금 | 실험 | [[Claude Code CLI 토큰 절약]] |
 | `Standard` 기본, `Fast`/`Ultrafast` | ChatGPT | 모델/속도 | 과금 | 실험 | [[ChatGPT 구독 절약]] |
-| `Projects`/custom instructions/memory | ChatGPT | 프로젝트/메모리 | 컨텍스트 | 실험 | [[ChatGPT 작동 방식·사용·확장 정리]] · [[ChatGPT 구독 절약]] |
+| Projects/프로젝트 지침/Memory(전역 미사용) | ChatGPT | 프로젝트/메모리 | 컨텍스트 | 실험 | [[ChatGPT 프로젝트 규칙 템플릿]] · [[ChatGPT 작동 방식·사용·확장 정리]] · [[ChatGPT 구독 절약]] |
 | 크레딧/자동 충전/만료 | ChatGPT | 계정/크레딧 | 과금 | 실험 | [[ChatGPT 구독 절약]] |
 
 ## 5. 기존 노트와의 관계
@@ -81,8 +81,10 @@ status_updated: 2026-12-16
 - [[CLAUDE-문서-후보]] — Claude Code 전용 CLAUDE.md 템플릿/판단 기준.
 - [[ChatGPT 구독 절약]] — ChatGPT 구독 사용량/한도/크레딧.
 - [[ChatGPT 작동 방식·사용·확장 정리]] — ChatGPT 아키텍처/사용 팁/MCP/플러그인/스킬.
+- [[ChatGPT 프로젝트 규칙 템플릿]] — 프로젝트 규칙 전용 템플릿(전역 미사용)
 - [[Gemini 작동 방식·사용·확장 정리]] — Gemini 앱/CLI/API/태스크/스킬/MCP/확장 정리.
-- [[하네스와-워크트리-지원-매트릭스]] — 하네스/CLI/데스크톱 워크트리 지원/병렬 작업 규칙.
+- [[하네스와-워크트리-지원-매트릭스]] — 하네스/CLI/데스크톱 워크트리 지원/병렬 작업 규칙
+- [[AI 규칙 모델 중립 기준]] — 공통 규칙 원본/모델 중립 원칙/공식 문서 근거.
 - [[Claude Code CLI 토큰 절약]] — CLI 실행/토큰/오픈소스 상세.
 - [[Hermes 토큰 사용량 절약]] — Hermes 자체 설정(이 인덱스의 AI 어댑터와 별개).
 

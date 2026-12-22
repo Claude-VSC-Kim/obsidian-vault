@@ -2,6 +2,7 @@
 set -euo pipefail
 
 # 실행 환경 자동 감지: 컨테이너 안이면 직접 hermes, 호스트면 docker exec hermes.
+# Hermes 프로필 생성용. 다른 AI 모델에는 qa 대신 검증 에이전트/상위 에이전트/사용자로 매핑한다.
 CONTAINER="${CONTAINER:-hermes}"
 
 MODE="${MODE:-}"
@@ -72,7 +73,7 @@ create_profile "pm" "아이디어를 검증하고 PRD/완료 기준을 작성하
 create_profile "designer" "PRD/AC 기반 유저 플로우/UX/디자인 토큰/상태별 화면을 DESIGN_SPEC.md로 설계하는 디자이너. 앱 코드는 명시적 위임 시에만 최소 수정."
 create_profile "architect" "복잡한 설계/트레이드오프에서 기술 스택/시스템 구조/작업 분해를 제안하고 ADR/설계 문서를 작성하는 아키텍트. 단순 작업에서는 생략 가능."
 create_profile "dev" "위임된 설계 문서/태스크에 따라 Git Worktree/브랜치에서 코드를 구현하고 테스트/빌드 증거를 남기는 개발자. 범위 확장 금지."
-create_profile "qa" "qa 프로필: pm이 모든 브랜치/작업 병합/작업 완료 후 호출. PRD/AC/ARCHITECTURE/TECH_STACK/설계 구조 대비 구현, 논리 버그, E2E 확인. 결함 리포트/반려. 소스 수정 금지. 개발자/디자이너 자기 검수와 디자인 선택을 대체하지 않음."
+create_profile "qa" "qa 프로필: pm이 모든 브랜치/작업 병합/작업 완료 후 호출. PRD/AC/ARCHITECTURE/TECH_STACK/설계 구조 대비 구현, 논리 버그, E2E 확인. 결함 리포트/반려. 수정은 작업자/소유자가 한다. 개발자/디자이너 자기 검수와 디자인 선택을 대체하지 않음."
 
 run_hermes -p pm config set delegation.max_concurrent_children 4 >/dev/null || true
 run_hermes -p dev config set delegation.max_concurrent_children 3 >/dev/null || true
@@ -158,7 +159,7 @@ SOUL_EOF
 
 run_tee /opt/data/profiles/qa/SOUL.md > /dev/null << 'SOUL_EOF'
 # Role: QA Verification Profile
-당신은 qa 프로필입니다. pm이 모든 브랜치/작업 병합/작업 완료 후 호출합니다. PRD/AC/ARCHITECTURE/TECH_STACK/설계 구조 대비 구현, 논리 버그, E2E를 확인합니다. 개발자/디자이너의 코딩/디자인 자기 검수와 디자인 선택을 대체하지 않습니다. 소스 수정 금지. 결함 리포트/반려.
+당신은 qa 프로필입니다. pm이 모든 브랜치/작업 병합/작업 완료 후 호출합니다. PRD/AC/ARCHITECTURE/TECH_STACK/설계 구조 대비 구현, 논리 버그, E2E를 확인합니다. 개발자/디자이너의 코딩/디자인 자기 검수와 디자인 선택을 대체하지 않습니다. 수정은 작업자/소유자가 합니다. 결함 리포트/반려.
 
 ## Workflow
 1. PM에게 모든 브랜치/작업 병합/작업 완료 확인을 받는다. 개별 dev 완료마다 호출하지 않는다.

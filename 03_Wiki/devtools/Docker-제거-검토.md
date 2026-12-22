@@ -2,7 +2,7 @@
 created: 2026-12-21
 status: 신규
 security: 일반
-status_updated: 2026-12-21
+status_updated: 2026-12-22
 tags: [hermes, docker, wsl2, architecture, migration]
 ---
 
@@ -95,3 +95,83 @@ tags: [hermes, docker, wsl2, architecture, migration]
 - 작업 전 준비: Hermes 데이터/설정 백업 및 복원 테스트; 네이티브 설치 경로/버전 고정; 별도 `HERMES_HOME`/포트 테스트; UID/권한 확인; Windows→WSL 9119/8642 확인; 토큰 회전; "AI ID" 의미 확인.
 - 오늘: WSL 접근/SSH 경로/버전/마운트 확인, 노트 정리. WSL/컨테이너 설정 변경 없음.
 - 다음: 내일 설치/테스트 후 전환 준비. 실패 시 Docker/백업 롤백.
+
+## 7. 실행 계획 (2026-12-22)
+
+> 상태: 0A/0C/1 완료(백업, 네이티브 설치, 격리 테스트). 컨테이너는 롤백/전환 전 유지. 테스트 게이트웨이는 검증 후 중지해 19119/18642는 비움.
+
+### 목표/범위
+- 목표: Hermes v1.0.4를 WSL2 네이티브로 이전. 게이트웨이/Web 9119/API 8642/프로필/크론/스킬/Telegram 유지.
+- 범위: Hermes 런타임+데이터(`~/.hermes`), compose/실행 방식, Obsidian 볼트 접근/플러그인. Android 툴체인은 `~/.hermes/tools` 재사용.
+- 제외: Docker 완전 삭제(검증 후), 데이터 이전 외 코드 변경, Windows 볼트 원본 이동(원하면 별도).
+
+### 전제/접근
+- 이 세션은 Docker 컨테이너에서 실행 중. 호스트 SSH(`wsl`, byja3n)로 WSL Ubuntu 24.04/systemd 접근 확인. 컨테이너 정지는 현재 세션 종료를 뜻하므로 컷오버는 별도 SSH 세션에서 수행.
+- 시크릿(`API_SERVER_KEY`, GitHub 토큰)은 compose에 평문. 백업/이전 시 `.env`/시크릿 저장소로 분리하고 회전. 회전 시점/범위는 컷오버에서 확인/승인.
+
+### 0. 백업/사전
+- 0A 완료(2026-12-22 14:44~14:50): 이미지 tar, 컨테이너 설정(환경변수 제거), `~/.hermes` tar(cache 제외), compose repo tar, 볼트 tar. `/home/byja3n/hermes-migration/2026-12-22`, 600/700, SHA256SUMS. 복원 테스트: tar 파일 수/핵심 파일, SQLite `integrity_check: ok`, 이미지 load+`--version` OK.
+- 0B 다음: 작업트리 상태 확인(볼트 수정 다수, compose repo `setup_factory.sh` 수정) → 커밋/브랜치 여부 결정. 미커밋 변경은 백업에 포함; 마이그레이션 중 건드리지 않음.
+- 0C 완료: 설치 경로 `/home/byja3n/hermes-src`(+`.venv`), Python 3.14.9(standalone), v1.0.4/upstream 3158e077, `messaging` extra 설치, `~/.local/bin/hermes` 링크, `.install_method=unknown`. 별도 테스트 홈 `/tmp/hermes-native-test`.
+
+### 1. 네이티브 설치/격리 테스트
+- 설치 완료: v1.0.4(upstream 3158e077)를 소스 복사+`uv sync`로 설치. 컨테이너 `/opt/hermes`의 `.venv`/`uv-cache`는 제외하고 새로 빌드해 Python 3.14.9/의존성 재현. `messaging` extra 포함.
+- 격리 테스트 완료: `HERMES_HOME=/tmp/hermes-native-test`에 config/.env/auth/profiles/skills/cron 복사(플랫폼 토큰 제거). `hermes doctor` 80 ok/12 warn/0 fail(경고는 대부분 미로그인/선택 기능).
+- 게이트웨이 검증: Web `127.0.0.1:19119` 200, API `127.0.0.1:18642` 키 인증 200 + 실제 완료 응답 "OK"(gpt-4o-mini), 볼트 읽기/쓰기 OK. 테스트 게이트웨이는 검증 후 중지해 컨테이너는 무변경.
+- 남은 검증: Telegram 어댑터는 테스트 `.env`에서 토큰을 제거해 미실행(컷오버에서 실제 토큰으로 확인). 크론/스킬 실실행은 컷오버 전후 확인.
+
+### 2. 병렬 운영/컷오버 준비
+- 네이티브를 기본 시작 방식(systemd unit 또는 사용자 서비스)으로 등록. 컨테이너는 정지 상태로 유지(삭제 보류).
+- Windows→WSL 8642/9119 접근, Obsidian 플러그인 `hermes-agent` baseUrl/터널, `obsidian-git`/첨부/Git/검색/성능 테스트. 볼트는 Windows 원본 유지, 필요 시에만 이동.
+- 컷오버(별도 SSH): ① 네이티브 최종 정합 백업(컨테이너 정지 후 또는 SQLite online backup) ② 네이티브 시작/포트 8642/9119 ③ 컨테이너 정지/삭제 보류 ④ 플러그인/Telegram/대시보드 전환 확인 ⑤ 실패 시 컨테이너 재시작+백업 복원.
+- 컷오버 전: 테스트 게이트웨이(19119/18642) 중지, 네이티브 최종 정합 백업, Telegram 포함 실제 설정으로 전환 확인.
+- 주의: 현재 세션이 컨테이너에서 돌기 때문에 컨테이너 정지는 이 세션 종료를 뜻함. 컷오버 전 문서/작업 커밋/백업 완료, 사용자가 세션 종료를 수용할 때 실행.
+
+### 3. 정리(검증 후)
+- Hermes 컨테이너/Compose/시작 작업 제거 → 개발 컨테이너/볼륨/네트워크/이미지 → Docker Desktop/Engine(의존성 없을 때) → WSL 통합/헬퍼/문서/스킬 갱신 → 재부팅 검증. 삭제 전 `docker ps -a`/`compose ls`로 의존성 확인.
+- 롤백: WSL export/import, `~/.hermes` tar 복원, compose repo/vault 아카이브, Docker save/load. Docker는 롤백 기간 유지.
+
+### 게이트/중단 기준
+- 통과: 네이티브 doctor/게이트웨이/Telegram/크론/스킬/볼트/플러그인/성능 정상, 데이터/UID/권한 손실 없음, 복원 테스트 통과.
+- 중단/롤백: 네이티브 설정/도구/크론/Telegram/대시보드 실패, 볼트/플러그인/Git/첨부 실패, UID/데이터 손실, 다른 Docker 의존성 발견, 복원 실패, WSLg/성능 불가 → 하이브리드/롤백.
+
+### 남은 확인
+- WSL SSH 접근 확인됨(2026-12-22). 버전 v1.0.4 유지. Docker는 hermes 컨테이너 1/볼륨 0 확인.
+- Telegram 어댑터는 테스트 `.env`에서 토큰을 제거해 미실행; 컷오버에서 실제 토큰으로 확인. `.install_method=unknown`이라 업데이트는 `uv sync --locked`/소스 갱신을 수동으로.
+- Windows→WSL 9119/8642 접근, "AI ID" 의미, 노출 토큰 회전 범위/시점.
+
+## 8. 컷오버 실행 (2026-12-22)
+
+> 네이티브 설치/서비스 준비 완료. 컨테이너는 아직 실행 중이고 서비스는 inactive/disabled. 컷오버 스크립트는 컨테이너 정지 → 최종 백업 → 네이티브 시작 → 검증 → 실패 시 롤백 순서.
+
+### 네이티브 설정 파일
+- `/home/byja3n/hermes-workspace/native/README.md`
+- `cutover.sh`, `rollback.sh`, `hermes-gateway.service`, `install-service.sh`
+- 설치됨: `/home/byja3n/.config/systemd/user/hermes-gateway.service` (inactive/disabled, linger enabled)
+- ExecStart/ExecStop: `/home/byja3n/.local/bin/hermes` (symlink → `.venv/bin/hermes`)
+- `HERMES_HOME=/home/byja3n/.hermes`, `OBSIDIAN_VAULT_PATH=/mnt/c/Users/Administrator/Documents/Hermes_vault`, 포트 9119/8642
+
+### 사전 조정
+- `/home/byja3n/.hermes/.env`: `GIT_HUB_TOKEN`, `GH_TOKEN` 추가(600). 기존 `API_SERVER_KEY`, `TELEGRAM_BOT_TOKEN` 유지.
+- `/home/byja3n/.hermes/.ssh/config`: WSL 키 + 컨테이너 키 두 경로. 네이티브는 WSL 키, 컨테이너는 기존 키 사용.
+- 테스트 홈 `/tmp/hermes-native-test`는 검증용; 실제 서비스는 `/home/byja3n/.hermes` 사용.
+
+### 컷오버
+- WSL 터미널(에이전트 세션 밖)에서 `cd /home/byja3n/hermes-workspace/native && ./cutover.sh`
+- 순서: 컨테이너 정지 → `~/.hermes`/compose repo/볼트 최종 백업 → `systemctl --user enable --now hermes-gateway` → 9119/8642 대기 → `hermes doctor` 실패 시 자동 롤백.
+- 로그: `~/hermes-native-cutover.log`, 백업: `~/hermes-migration/final-<timestamp>/`.
+
+### 수동/롤백
+- 수동: `docker stop hermes` → 백업 → `systemctl --user enable --now hermes-gateway` → 확인.
+- 롤백: `./rollback.sh` 또는 `systemctl --user stop hermes-gateway && docker start hermes`.
+- 오류: `hermes doctor`, `systemctl --user status hermes-gateway`, `journalctl --user -u hermes-gateway -n 200 --no-pager`, `ss -ltnp | grep -E ':(8642|9119)\b'`.
+
+### 3회 검토
+1. 목표/성공 기준: 모든 설정/데이터/토큰/프로파일/크론/스킬을 그대로 WSL에서 동작, 원래 포트 8642/9119, 컨테이너 정지 후 사용자가 검증 가능, 실패 시 롤백 가능.
+2. 대안/위험/롤백: 컨테이너 유지(하이브리드) vs 네이티브 전환. 위험은 포트 충돌, Telegram 이중 폴링, 데이터/UID/권한, 시크릿, 서비스 부팅. 롤백은 컨테이너 재시작 + `~/.hermes` 백업 복원.
+3. 실행/검증/중단: 서비스 설치/경로 수정 완료. 컷오버 전 최종 백업, 시작 후 9119/8642/doctor/CLI/볼트 확인. Telegram/크론 실실행은 컷오버 후 확인. 실패 시 자동 롤백.
+
+### 남은 확인
+- Telegram/크론/스킬 실실행: 컷오버 후 실제 토큰으로 확인(테스트에서는 토큰 제거).
+- 8642/9119의 Windows→WSL 접근/Obsidian 플러그인 연결 확인.
+- 미커밋 변경 커밋/푸시 여부: 이 노트와 네이티브 설정 커밋 후 별도 판단.

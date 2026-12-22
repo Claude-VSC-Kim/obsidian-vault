@@ -3,13 +3,13 @@ created: 2026-12-06
 tags: [ai, instructions, samples, adapters]
 status: 승인
 security: 일반
-status_updated: 2026-12-15
+status_updated: 2026-12-20
 ---
 
 # AI 지시 샘플
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[AI 설정 인덱스]] · [[Claude]] · [[ChatGPT 구독 절약]]
+- 관련: [[AI 설정 인덱스]] · [[Claude]] · [[ChatGPT 구독 절약]] · [[AI 규칙 모델 중립 기준]]
 
 ## 하위 노트
 
@@ -34,7 +34,7 @@ status_updated: 2026-12-15
 | `files/copilot/.github/copilot-instructions.md` | GitHub/IDE Copilot | 저장소 전체 지시 | 문서 기준/미검증 |
 | `files/copilot/.github/instructions/example.instructions.md` | Copilot 경로별 | `applyTo` 경로 규칙 | 문서 기준/미검증 |
 | `files/gemini/GEMINI.md` | Gemini CLI | 컨텍스트 파일 | 문서 기준/미검증 |
-| `files/openai/ChatGPT instructions.md` | ChatGPT 웹/앱 | Custom instructions 템플릿(전역)/프로젝트·메모리 매핑 | 문서 기준/미검증 |
+| `files/openai/ChatGPT instructions.md` | ChatGPT 웹/앱 | 프로젝트 규칙 템플릿(전역 미사용)/프로젝트·메모리 매핑 | 문서 기준/미검증 |
 | `files/windsurf/.windsurf/rules/base.md` | Windsurf IDE/CLI | 규칙 파일/활성화 모드 | 문서 기준/미검증 |
 | `files/cline/.clinerules/base.md` | Cline IDE/CLI | 조건부 규칙(`paths:`) | 문서 기준/미검증 |
 | `files/aider/CONVENTIONS.md` | Aider 터미널 | 명시적 포함 컨벤션 | 문서 기준/미검증 |
@@ -54,7 +54,7 @@ status_updated: 2026-12-15
 
 - 공통 기준선 `AGENTS.md`에 토큰/맥락 5개 규칙(맥락/범위, 입력 최소화, 참조/지침, 도구/연결, 보안)을 추가.
 - `claude/CLAUDE.md`, `gemini/GEMINI.md`는 공통 규칙을 복제하지 않고 제품별 세션/도구/로드 구현만 추가.
-- `files/openai/ChatGPT instructions.md` 추가: ChatGPT는 파일 기반이 아니라 맞춤 지침/프로젝트/메모리 매핑.
+- files/openai/ChatGPT instructions.md 추가/개정: ChatGPT는 파일 기반이 아니라 프로젝트 지침/프로젝트/메모리 매핑. 전역 Custom instructions/Memory는 사용하지 않음.
 - 모델/추론 라우팅은 첫 읽기 파일이 아니라 실행 설정/운영 노트로 분리.
 - 사용자 요청으로 클린 세션 테스트는 생략. 실제 로드/적용은 미검증(문서 기준/미검증) 유지.
 
@@ -72,6 +72,16 @@ status_updated: 2026-12-15
 - PR 생성/갱신/리뷰 조정/병합/충돌 해결/롤백은 위임 상위 에이전트(통합 리드/디스패처)만 처리한다. 작업자는 코드/수정/재푸시/보고까지. 작업자는 PR 병합/롤백을 하지 않는다.
 - PR 오류/버그로 병합 불가하면 상위 에이전트가 작업자에게 PR 반환 패킷(PR 번호/실패 체크/에러/기대/범위/제약)을 보내고, 작업자는 수정/재푸시 후 보고한다. 상위 에이전트가 재검증/재처리한다. 범위 밖이면 재배정/에스컬레이션.
 - `files/AGENTS.md`에도 위 규칙 반영(직접 수정 완료).
+
+## 2026-12-20 검증/배포 경로
+- `files/AGENTS.md`에 작업자 브랜치 구현 확인/재작업 루프, PR 단계 검증 없음, 병합 후 필요시 검증(전체/지정 영역), 상대 경로/배포 루트 1:1/평탄화 금지/절대 파일 경로 금지를 반영.
+- Claude/Gemini 어댑터는 `../AGENTS.md` 또는 기준선 포인터만 유지하고 공통 규칙을 복제하지 않는다.
+- PM/병합은 구현 확인/통합 확인 후 진행하고, 검증은 병합 후 필요시 전체/지정 영역 검증에 쓴다. 저위험은 생략 가능해도 최종 diff/AC/핵심 회귀 확인은 남긴다.
+
+## 2026-12-20 ChatGPT 프로젝트 전용
+- 전역 Custom instructions/Memory 미사용, Project instructions/파일만.
+- Git/GitHub은 외부 실행자/권한 전제; Codex/CLI 개발 미사용.
+- 자세한 템플릿/절차는 [[ChatGPT 프로젝트 규칙 템플릿]] 참조.
 
 ## 주의
 
