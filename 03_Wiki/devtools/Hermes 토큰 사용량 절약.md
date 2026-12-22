@@ -1,15 +1,15 @@
 ---
 created: 2026-12-06
 tags: [hermes, tokens, context, compression]
-status: 승인
+status: 승인 대기
 security: 일반
-status_updated: 2026-12-06
+status_updated: 2026-12-22
 ---
 
 # Hermes 토큰 사용량 절약
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[Hermes Docker 게이트웨이 운영]] · [[세컨드 브레인 운영 규칙]]
+- 관련: [[Hermes 게이트웨이 운영]] · [[세컨드 브레인 운영 규칙]]
 - SOUL.md용 운영 규칙: [[Hermes 토큰 절약 설정]]
 
 ## 1. 전제

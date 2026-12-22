@@ -9,8 +9,9 @@ tags: [hermes, docker, wsl2, architecture, migration]
 # Docker 제거/WSL2 네이티브 개발 검토 (2026-12-21)
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[Hermes Docker 게이트웨이 운영]] · [[Hermes Docker 부팅 타이밍 문제]] · [[빌드-중간-화면-확인]] · [[Android-빌드-툴체인-호환성]]
+- 관련: [[Hermes 게이트웨이 운영]] · [[Hermes 부팅 타이밍 문제 (WSL2)]] · [[빌드-중간-화면-확인]] · [[Android-빌드-툴체인-호환성]]
 
+> 2026-12-22 이후: Docker 제거 완료. 이 문서의 '유지' 결정은 당시 계획/이력이며, 현재 운영/롤백 경로는 10번 참고.
 > 미검증: 이 세션은 Docker 컨테이너 안에서 실행되고, WSL2 호스트/Windows와 Docker 데몬은 직접 볼 수 없음. 아래는 컨테이너에서 확인한 사실 + 기존 문서 기반 검토. 운영 결정: Hermes v1.0.4 유지, WSL 네이티브 설치, 작업일 2026-12-22; Docker는 롤백/전환 전 유지.
 
 > 결론: 일상 빌드/QA/웹프리뷰는 WSL2 네이티브가 더 편할 가능성이 큼. 단 Hermes 에이전트가 이 `hermes` 컨테이너에서 돌고 있으면 Docker 제거는 에이전트 중단임. 결정: Hermes v1.0.4 유지/WSL 네이티브 설치/2026-12-22 작업, Docker는 롤백/전환 전 유지. 완전 삭제는 네이티브 Hermes 실행 + adb/USB/빌드/QA 검증 + 백업/롤백 후에 판단.
@@ -62,7 +63,7 @@ tags: [hermes, docker, wsl2, architecture, migration]
   1. 인벤토리: `docker ps -a/images/volumes/networks`, `docker compose ls`, `docker system df`. `hermes`/CI/DB/캐시 식별.
   2. 백업: `docker save`, 볼륨 tar, `docker inspect`/Compose/`.env`, WSL `wsl --export`; 복원 테스트.
   3. WSL2 네이티브 준비/검증, Docker와 병렬 운영.
-  4. 기본 명령/스크립트/CI 전환, 모니터링. Docker는 롤백용으로 유지.
+  4. 기본 명령/스크립트/CI 전환, 모니터링. Docker는 2026-12-22 제거(10번).
   5. 개발 컨테이너/볼륨/네트워크 제거. Docker 의존성 없으면 Engine/Desktop 제거, WSL 통합/헬퍼 정리. 문서/스킬 갱신.
   6. 문제 시 WSL export/import 또는 Docker save/load로 롤백.
 - 중단 기준: Hermes가 Docker에 의존, adb/USB 실패, 데이터/권한/빌드/QA 회귀, 복원 테스트 실패, CI 의존성. 이 경우 롤백/하이브리드 유지.
@@ -193,3 +194,20 @@ tags: [hermes, docker, wsl2, architecture, migration]
 - Telegram/크론/스킬 실실행: 컷오버 후 실제 토큰으로 확인(테스트에서는 토큰 제거).
 - 8642/9119의 Windows→WSL 접근/Obsidian 플러그인 연결 확인.
 - 커밋 완료: vault `98cf673`, compose `095bfbb`/`88f164f` (브랜치 `default/wsl-hermes-native-2026-12-22`). 푸시/머지 여부는 별도 판단.
+
+## 9. 완료 확인 (2026-12-22)
+
+- 네이티브 게이트웨이: `hermes-gateway.service` active/enabled, linger yes. 9119 `/login` 200, 8642 리스닝, `hermes gateway status` OK.
+- 백엔드: jobinfo 4000 `/health` 200, openlawmate 5000 `/health` 200, embedding 8001 `/health` 200.
+- 문서: Docker 기반 4개 노트를 네이티브 기준으로 갱신/이름 변경. `setup_factory.sh`는 Docker 모드 레거시로 명시. `터미널-실행-컨텍스트`도 네이티브 기준으로 갱신.
+- 남은 확인: findwelfare 3000 리스너 없음, openlawmate-scheduler disabled/inactive, pg-auto-recover inactive/no timer, Docker는 2026-12-22 제거(10번 참고, `/usr/bin/docker` 심볼릭은 관리자 제거 필요).
+- 문서 상태: 기존 승인 노트는 편집으로 `승인 대기`로 전환(사용자 승인 필요). 인벤토리는 `신규`.
+
+## 10. WSL Docker 잔여물 정리 (2026-12-22)
+
+- 삭제 완료: `~/.docker`, `~/hermes-workspace/docker-compose.yml`, `docker-compose.example.yml`, `native/cutover.sh`.
+- 교체/갱신: `native/rollback.sh`(네이티브 백업 복원 방식으로 변경), `native/README.md`, `~/hermes-workspace/README.md`.
+- 미삭제/관리자 권한 필요: `/usr/bin/docker`(root 소유 심볼릭 링크, `/mnt/wsl/docker-desktop/...` 대상). 이 세션에는 sudo 비밀번호가 없어 제거하지 못함. 관리자/Windows에서 제거.
+- 유지: `~/hermes-src`의 Docker 지원 코드/파일(소스 일부, 실행 경로 아님). `~/hermes-workspace/hermes-backup`/DB 백업은 비-Docker 백업이라 별도 판단.
+- 시크릿: compose의 `API_SERVER_KEY`/GitHub 토큰이 채팅에 노출됨. 값 기록 없이 회전 + `.env`/시크릿 저장소 이동 권장. 파일 삭제는 노출 해소를 보장하지 않음.
+- 검증: `command -v docker`는 `/usr/bin/docker`(심볼릭)만 남음. compose 파일/`~/.docker`/`cutover.sh` 없음. `native/rollback.sh`는 백업 없으면 중지/비활성화만 하고 안내.

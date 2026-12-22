@@ -1,7 +1,7 @@
 ---
-status: 승인
+status: 승인 대기
 security: 일반
-status_updated: 2026-12-15
+status_updated: 2026-12-22
 ---
 
 # 00_Inbox — 임시 캡처 허브
@@ -13,4 +13,4 @@ status_updated: 2026-12-15
 
 ## 하위 노트
 
-- 없음
+- [[2026-12-22 삭제 목록|WSL 이전 잔재 삭제 목록]]

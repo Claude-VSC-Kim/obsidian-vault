@@ -17,7 +17,7 @@ tags: [codex, obsidian, hermes, gpt-6.3, setup]
 
 ## 결론
 
-CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱 앱 안의 Codex 탭/뷰로 동작하고, Codex CLI/IDE/Cloud는 별도 표면이다. 로컬 Windows의 Codex 데스크톱은 GUI/시각/컴퓨터 사용에, Codex CLI/SSH는 OCI의 장기/스크립트 작업에 쓴다. Obsidian은 GUI로 링크/그래프/베이스를 확인하고, 볼트 쓰기는 MCP 플러그인이나 CLI로 제한한다. Hermes는 기본 중간계층이 아니라 선택이다. 쓸 때는 `obsidian-memex`(볼트 메모리), `agent-importers`(Codex 규칙/스킬 이전), `mcp-serve` 또는 Codex 내 임베드 확장(Codex에 Hermes 연결)으로 좁게 붙인다. Hermes가 Codex의 GUI/컴퓨터 사용을 대신한다고 가정하면 안 된다. 실제 로그인/설치/버전/플랜은 사용자 환경에서 확인해야 한다. 실제 구성(Windows/VS Code + Docker/WSL2 + GitHub)은 아래 추가 검토에서 다룬다.
+CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱 앱 안의 Codex 탭/뷰로 동작하고, Codex CLI/IDE/Cloud는 별도 표면이다. 로컬 Windows의 Codex 데스크톱은 GUI/시각/컴퓨터 사용에, Codex CLI/SSH는 OCI의 장기/스크립트 작업에 쓴다. Obsidian은 GUI로 링크/그래프/베이스를 확인하고, 볼트 쓰기는 MCP 플러그인이나 CLI로 제한한다. Hermes는 기본 중간계층이 아니라 선택이다. 쓸 때는 `obsidian-memex`(볼트 메모리), `agent-importers`(Codex 규칙/스킬 이전), `mcp-serve` 또는 Codex 내 임베드 확장(Codex에 Hermes 연결)으로 좁게 붙인다. Hermes가 Codex의 GUI/컴퓨터 사용을 대신한다고 가정하면 안 된다. 실제 로그인/설치/버전/플랜은 사용자 환경에서 확인해야 한다. 실제 구성(Windows/VS Code + WSL2 + GitHub, Docker 미사용)은 아래 추가 검토에서 다룬다.
 
 ## 1차: 범위/제약
 
@@ -98,21 +98,23 @@ CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱
 - 롤백 순서: 쓰기 중지 → Git/스냅샷 복원 → 토큰/자격증명 회수 → 플러그인/확장 제거 → 스케줄 중지.
 - 3차 결론: 직접 기본 + Hermes 선택 레이어가 가장 안전하다. 결론 변화: 최종 권고는 "A 기본, C 하이브리드, B는 조건부".
 
-## 실제 구성 추가 검토: Windows/VS Code + Obsidian(Docker/WSL2) + GitHub
+## 실제 구성 추가 검토: Windows/VS Code + Obsidian(WSL2, Docker 미사용) + GitHub
 
-> 이 섹션은 사용자의 실제 구성(Codex 미사용/ChatGPT 구독만, Obsidian Windows, VS Code Windows + WSL 연결, Docker Desktop WSL2 backend/Docker는 VS Code와 별개, 볼트는 WSL2/Docker + GitHub)을 반영한다. 일반 1~3차는 이전 가정 기준이다. 운영 결정은 미결정이다.
-- 현재 확인: Docker Desktop(WSL2 backend), Obsidian Windows, VS Code Windows + WSL 연결(작업은 WSL), Docker는 VS Code 내 적용이 아니라 별도 사용. Codex는 쓰지 않고 ChatGPT 구독만 사용. 볼트는 1개, GitHub 최신/자동 커밋이 목표.
+> 2026-12-22: Docker Desktop/컨테이너 제거. 이 문서의 실제 구성은 Docker 미사용(Windows + WSL2 + Git). Docker/Dev Container는 일반 설계 옵션으로만 남긴다.
+
+> 이 섹션은 사용자의 실제 구성(Codex 미사용/ChatGPT 구독만, Obsidian Windows, VS Code Windows + WSL 연결, Docker 미사용(2026-12-22 제거), 볼트는 Windows/WSL 경로 + GitHub)을 반영한다. 일반 1~3차는 이전 가정 기준이다. 운영 결정은 미결정이다.
+- 현재 확인: Docker 미사용(2026-12-22 제거), Obsidian Windows, VS Code Windows + WSL 연결(작업은 WSL), Codex는 쓰지 않고 ChatGPT 구독만 사용. 볼트는 1개, GitHub 최신/자동 커밋이 목표.
 
 ### 1차: 범위/제약
 
 - 표면: 이 구성은 Codex 미사용/ChatGPT 구독만이다. Codex Windows 앱과 VS Code Codex 확장은 다른 표면이지만 지금은 쓰지 않는다. Codex를 나중에 쓸 경우 VS Code 확장을 기본, 데스크톱 앱은 GUI/컴퓨터 사용/시각 확인 보조로 둔다. CLI는 필수 아님; 자동화/SSH/장기 큐가 필요할 때만.
-- 위치/접근: Docker named volume인지 bind mount인지, WSL2 ext4인지 Windows NTFS인지. Obsidian이 지금 여는 경로가 무엇인지. VS Code가 Windows native인지 Remote-WSL인지 Dev Container인지. 이게 판정을 바꾼다.
+- 위치/접근: 볼트가 Windows 경로인지 WSL2 경로인지, Obsidian과 VS Code가 같은 작업 트리를 보는지. VS Code가 Windows native인지 Remote-WSL인지. Docker는 사용하지 않으므로 named volume/bind mount는 제외한다. 이게 판정을 바꾼다.
 - 워크플로: GitHub 원본, 브랜치/커밋/푸시, 리뷰/테스트, Obsidian GUI 확인, 병합. 단일 작성자/단일 작업 사본.
 - Must: ChatGPT/프로젝트와 Obsidian이 같은 파일을 본다. Git/GitHub 백업. 브랜치/PR/`.gitignore`/시크릿 분리. 자동 커밋/푸시 설정. Obsidian GUI 확인.
-- Should: Docker/WSL2는 Linux 실행/빌드용. `@`/AGENTS.md. LFS/첨부. 백업/복원 테스트.
+- Should: WSL2는 Linux 실행/빌드용, Docker는 미사용. `@`/AGENTS.md. LFS/첨부. 백업/복원 테스트.
 - Nice: Computer Use/데스크톱 앱, 원격/모바일, 자동 커밋, Hermes 메모리/스케줄.
-- 토폴로지: A Windows-native(볼트를 Windows 경로에, VS Code/Obsidian 같은 폴더, Docker는 bind mount/실행용 clone). B WSL/Remote-WSL(볼트가 WSL, Codex는 WSL 확장, Obsidian은 미러/클론). C Docker/Dev Container(볼트를 컨테이너에 bind, Codex는 컨테이너 확장, Obsidian은 호스트 경로/미러).
-- 잠정 결론: A가 가장 단순/안전. B/C는 데이터가 반드시 WSL/Docker에 있어야 할 때. GitHub 중심은 맞지만 핵심은 단일 작업 사본/단일 작성자다. 결론 변화: 없음.
+- 토폴로지: A Windows-native(볼트를 Windows 경로에, VS Code/Obsidian 같은 폴더, WSL2는 실행/빌드용). B WSL/Remote-WSL(볼트가 WSL, Codex는 WSL 확장, Obsidian은 미러/클론). C Docker/Dev Container(현재 미사용, 조건부).
+- 잠정 결론: A가 가장 단순/안전. B/C는 데이터가 반드시 WSL/Dev Container에 있어야 할 때(현재 Docker 미사용). GitHub 중심은 맞지만 핵심은 단일 작업 사본/단일 작성자다. 결론 변화: 없음.
 
 ### 2차: 증거/반례
 
@@ -124,41 +126,41 @@ CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱
 | ChatGPT 구독만(코드엑스 미사용) | 지원(채팅/프로젝트/파일 업로드). GitHub 연결은 읽기/검색/인용만, 커밋/푸시 불가. 로컬 쓰기/자동 커밋은 Obsidian Git/CLI/Codex 필요 |
 | Obsidian Windows + Windows 경로 | 지원. 같은 폴더를 Obsidian/VS Code가 열면 단일 사본 |
 | Obsidian Windows + WSL2 | 부분/조건부. `\\wsl$` 직접 열기는 신뢰하기 어려움. WSLSync 같은 미러 플러그인 또는 Windows 경로로 이동/클론. 성능/권한/심볼릭 링크 확인 |
-| Obsidian Windows + Docker named volume | 불가(대체: bind mount/클론/VM). 컨테이너 볼륨은 Windows에서 직접 안 보임. bind mount면 호스트 경로와 동일해야 함 |
-| Obsidian MCP/CLI | 앱 실행 전제. MCP는 로컬 HTTP; Codex가 Docker/WSL 안이면 localhost는 그 환경이라 `host.docker.internal`/터널/바인드 설정 필요. CLI는 헤드리스 편집 불가(Sync/Publish 전용) |
+| Obsidian Windows + Docker named volume | 현재 미사용. 일반 설계상 불가(대체: bind mount/클론/VM). 컨테이너 볼륨은 Windows에서 직접 안 보임 |
+| Obsidian MCP/CLI | 앱 실행 전제. MCP는 로컬 HTTP; Codex가 WSL 안이면 localhost는 그 환경이라 Windows는 localhost forwarding/터널 필요. Docker는 미사용. CLI는 헤드리스 편집 불가(Sync/Publish 전용) |
 | GitHub 중심 | 지원. 브랜치/커밋/푸시/PR/병합, `main` 보호, 시크릿 제외, LFS/첨부. 두 작업 사본/동시 편집은 충돌. Obsidian Git 자동 커밋 + Codex/CLI Git 동시 사용 금지 |
-| Codex Cloud | 지원(GitHub 기반). 로컬 Docker/WSL 파일/플러그인/컴퓨터 사용에는 직접 접근 못 함. 긴 GitHub 작업엔 유용, 로컬 볼트엔 부적합 |
+| Codex Cloud | 지원(GitHub 기반). 로컬 WSL/Windows 파일/플러그인/컴퓨터 사용에는 직접 접근 못 함. 긴 GitHub 작업엔 유용, 로컬 볼트엔 부적합 |
 | Hermes | 선택. 메모리/스케줄/규칙 이전엔 유용. 볼트 동기화/복사본 해결책이 아님. 쓰기 주체로 추가하면 단일 작성자 규칙 위반 |
 
 - 반례/주의:
   - "Windows 버전"이어도 VS Code 창이 Remote-WSL/Dev Container면 Codex는 Linux에서 돈다. 앱 버전보다 확장 호스트/파일 위치가 중요하다.
   - VS Code는 로컬/원격 확장 호스트가 따로다. 한 창에 설치했다고 다른 창/컨테이너에 설치되지 않는다. Codex 사이드바가 실제로 어느 환경에서 도는지 확인.
-  - Docker named volume과 bind mount는 다르다. bind mount만 호스트/Windows와 같은 파일을 볼 수 있다.
+  - Docker는 미사용. 일반적으로 named volume과 bind mount는 다르며, bind mount만 호스트/Windows와 같은 파일을 볼 수 있다.
   - GitHub는 실시간 동기화가 아니다. clone/pull/브랜치/병합이 필요하고, 두 작업 사본은 갈라진다.
   - Codex는 markdown/frontmatter/JSON을 편집할 수 있지만 Obsidian의 Bases/그래프/플러그인/시각 렌더링을 이해한다고 가정하면 안 된다. 이름/이동 시 위키링크/백링크가 깨질 수 있다.
   - `workspace.json`, 캐시/로그, `.trash`는 커밋하지 말고, 플러그인 설정/토큰은 검토한다. 첨부/Canvas는 LFS/외부 저장소 검토.
-  - Codex Cloud는 GitHub 기반이라 로컬 Docker/WSL/볼트를 직접 보지 않는다. 로컬 플러그인도 없다.
-- 2차 결론: GitHub 중심은 맞다. 하지만 "Docker/WSL2 안"과 "Windows Obsidian"이 같은 파일이 아니면 직접 셋업은 성립하지 않는다. named volume이면 클론/바인드 마운트/미러가 필요하다. ChatGPT-only에서는 Codex의 GUI/CLI 이점이 없고, 자동 커밋은 Obsidian Git/CLI가 담당한다. GitHub는 실시간 동기화가 아니다. 결론 변화: 권고가 "Docker/WSL2 원본 유지"에서 "Windows 작업 사본 + Docker는 실행/바인드"로 바뀔 수 있다.
+  - Codex Cloud는 GitHub 기반이라 로컬 WSL/Windows/볼트를 직접 보지 않는다. 로컬 플러그인도 없다.
+- 2차 결론: GitHub 중심은 맞다. 하지만 "WSL2/Windows 안"과 "Windows Obsidian"이 같은 파일이 아니면 직접 셋업은 성립하지 않는다. 경로/미러/클론 전략이 필요하다. ChatGPT-only에서는 Codex의 GUI/CLI 이점이 없고, 자동 커밋은 Obsidian Git/CLI가 담당한다. GitHub는 실시간 동기화가 아니다. 결론 변화: 권고가 "WSL2/Windows 원본 유지"에서 "Windows 작업 사본 + WSL2는 실행/빌드"로 바뀔 수 있다.
 
 ### 3차: 통합/검증
 
-- 권고(현재): 볼트를 Windows 경로(예: `C:\Users\Administrator\Documents\Hermes_vault`)에 두고, Obsidian과 VS Code(WSL 연결)가 같은 폴더를 연다. ChatGPT 채팅으로 초안/수정안을 받고 Obsidian에서 적용한다. 자동 커밋/푸시는 Obsidian Git 플러그인/CLI. Codex를 쓸 때만 VS Code Codex 확장/WSL 원격 확장 호스트를 추가한다. Docker/WSL2는 실행/빌드용.
-- 대안: 데이터를 반드시 WSL2에 두려면 VS Code Remote-WSL + Codex 확장(WSL), Obsidian은 WSLSync 미러/클론 + 단일 작성자/충돌 전략. 반드시 Docker 볼륨에 두려면 Windows 클론을 작업 사본으로 쓰고 Docker는 실행/캐시로. 격리가 꼭 필요하면 Dev Container, 복잡도/보안 비용을 감수.
+- 권고(현재): 볼트를 Windows 경로(예: `C:\Users\Administrator\Documents\Hermes_vault`)에 두고, Obsidian과 VS Code(WSL 연결)가 같은 폴더를 연다. ChatGPT 채팅으로 초안/수정안을 받고 Obsidian에서 적용한다. 자동 커밋/푸시는 Obsidian Git 플러그인/CLI. Codex를 쓸 때만 VS Code Codex 확장/WSL 원격 확장 호스트를 추가한다. WSL2는 실행/빌드용, Docker는 미사용.
+- 대안: 데이터를 반드시 WSL2에 두려면 VS Code Remote-WSL + Codex 확장(WSL), Obsidian은 WSLSync 미러/클론 + 단일 작성자/충돌 전략. 격리가 꼭 필요하면 Dev Container(현재 미사용), 복잡도/보안 비용을 감수. Docker 볼륨은 사용하지 않는다.
 - Git: 사람/ChatGPT 작업도 `<profile>/<task>` 브랜치 + PR. default/Hermes/직접 지시는 `default/<task>`, 사람 직접은 `human/<task>`. Codex/에이전트 작업은 `codex/<task>/<date>` 브랜치. 커밋/푸시는 브랜치, VS Code diff/test, Obsidian GUI pull/링크/Bases/Graph 확인, PR/병합, `main` 직접 푸시 금지. 자동 커밋/푸시는 `default/<task>`에서만. `human/<task>`와 다른 프로필은 수동/통제된 커밋·푸시 + PR. `main` 자동 푸시 금지. 한 주체만. 시크릿/`.env`/로그/트랜스크립트 제외. 첨부/Canvas LFS.
-- 수용 테스트: (1) 볼트가 named volume인지 bind mount인지, Obsidian/VS Code가 같은 경로/작업 트리를 보는지 확인. (2) Codex 확장이 올바른 창/원격 호스트에서 도는지, 테스트 노트 편집 후 Obsidian GUI/Git diff에 반영되는지. (3) `@`/AGENTS.md로 특정 노트만 첨부/규칙 적용. (4) 노트 이름/이동 후 위키링크/백링크/Bases 확인. (5) 브랜치/PR/병합, `main` 보호, 시크릿/LFS 검사. (6) WSL/컨테이너 사용 시 bwrap/로그인/확장 호스트/MCP 접근성 확인. (7) GitHub clone과 Docker 볼륨/WSL export 백업/복원 테스트.
-- 롤백: 작성자 중지 → 브랜치/스냅샷 복원 → pull → Obsidian 확인 → 토큰 회수. 미러 충돌은 백업/해시/승자 선택 후 수동 병합. Docker 볼륨은 스냅샷/백업.
+- 수용 테스트: (1) 볼트가 Windows/WSL 경로인지, Obsidian/VS Code가 같은 경로/작업 트리를 보는지 확인. (2) Codex 확장이 올바른 창/원격 호스트에서 도는지, 테스트 노트 편집 후 Obsidian GUI/Git diff에 반영되는지. (3) `@`/AGENTS.md로 특정 노트만 첨부/규칙 적용. (4) 노트 이름/이동 후 위키링크/백링크/Bases 확인. (5) 브랜치/PR/병합, `main` 보호, 시크릿/LFS 검사. (6) WSL/컨테이너 사용 시 bwrap/로그인/확장 호스트/MCP 접근성 확인. (7) GitHub clone과 WSL export 백업/복원 테스트.
+- 롤백: 작성자 중지 → 브랜치/스냅샷 복원 → pull → Obsidian 확인 → 토큰 회수. 미러 충돌은 백업/해시/승자 선택 후 수동 병합. WSL/Windows 경로는 export/백업(Docker 미사용).
 - 최종: 현재 구성은 ChatGPT-only + Obsidian Git 자동 커밋/푸시 + Windows 작업 사본. Codex는 선택. B/C 조건부. GitHub 중심 + 단일 작업 사본/단일 작성자가 적합하다. 실제 볼륨/경로/자동 커밋 설정 확인 전에는 확정하지 않는다. 결론 변화: 실제 구성 기준 권고는 "Windows 작업 사본 + ChatGPT 채팅 + Obsidian Git 자동 커밋/푸시"다.
 
 ### 이 구성의 장/단점
 
-- 장점: GitHub 기반 백업/이력/브랜치/PR, ChatGPT 채팅으로 초안/수정/요약, Obsidian GUI로 링크/Bases/그래프 확인, VS Code/WSL은 코드/실행용, Docker는 실행/빌드용. 자동 커밋/푸시는 Obsidian Git/CLI가 담당.
+- 장점: GitHub 기반 백업/이력/브랜치/PR, ChatGPT 채팅으로 초안/수정/요약, Obsidian GUI로 링크/Bases/그래프 확인, VS Code/WSL은 코드/실행용, WSL2는 실행/빌드용(Docker 미사용). 자동 커밋/푸시는 Obsidian Git/CLI가 담당.
 - 단점: ChatGPT는 로컬 폴더 자동 접근/직접 쓰기 불가(업로드/붙여넣기/읽기 연결 범위), 자동 커밋은 AI 없이 플러그인/CLI가 한다. 앱 꺼짐/간격/충돌 시 지연, GitHub는 실시간 동기화 아님, 큰 첨부/`.obsidian` 노이즈. GUI/시각 확인은 여전히 사람이 해야 한다.
 - Hermes 사용: 반복/장기/상시 작업, 볼트 메모리, Codex 규칙 이전이 필요할 때. 장점/단점은 기존 노트와 동일(홉/비용/권한, 서드파티/버전 결합). 이 구성에선 필수 아님.
 - Hermes 미사용: 최소 구성/낮은 결합도/빠른 디버깅. 대신 스케줄/상시/세션 간 메모리는 직접 systemd/큐/AGENTS.md/Projects로 관리. 반복 요구가 커지면 그때 추가.
 
 ### 남은 확인
 
-- Docker Desktop(WSL2 backend), Obsidian Windows, VS Code Windows + WSL 연결(작업은 WSL), Docker는 VS Code와 별개. 볼트는 1개, GitHub 최신/자동 커밋 목표.
+- Docker 미사용(2026-12-22 제거), Obsidian Windows, VS Code Windows + WSL 연결(작업은 WSL). 볼트는 1개, GitHub 최신/자동 커밋 목표.
 - Obsidian Git 플러그인 설치됨, `data.json` 없음(자동 커밋/푸시 설정 안 됨). 워킹트리에 미커밋 변경 있음.
 - 자동 커밋 간격/자동 푸시/시작 시 Pull 설정 필요. "바로" 커밋은 간격 단축/CLI 감시.
 - 볼트도 `<profile>/<task>` 브랜치 + PR인지, 자동 커밋이 `default/<task>`에서만인지 확인. `human`/다른 프로필은 수동. `main` 자동 푸시 예외 여부.
@@ -172,11 +174,11 @@ CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱
 - ChatGPT 구독 로그인: ChatGPT 웹/앱. Codex는 ChatGPT 플랜에 포함되는 것으로 안내되지만 플랜/표면별 제한이 있다. Codex를 안 써도 ChatGPT 채팅은 된다.
 - ChatGPT GitHub 연결: 읽기/검색/인용 중심. 공식 FAQ도 "GitHub 앱은 읽기만, 코드 생성/편집/푸시는 Codex"라고 안내한다. 따라서 ChatGPT 채팅만으로 커밋/푸시는 불가.
 - ChatGPT는 로컬 볼트 폴더를 자동으로 읽거나 직접 쓰지 않는다. 파일 업로드/붙여넣기/연결된 GitHub 읽기 범위 안에서 동작한다. 자동 커밋/푸시는 Obsidian Git/CLI의 역할.
-- 볼트 1개, GitHub 원본/백업, Windows 작업 사본 1개. VS Code/WSL은 코드/실행용, Docker는 VS Code와 별개.
+- 볼트 1개, GitHub 원본/백업, Windows 작업 사본 1개. VS Code/WSL은 코드/실행용, Docker 미사용.
 
 ### 셋팅
 1. 볼트 경로/클론: Windows 경로 하나에 `git clone` 1회. 이후에는 새 clone을 반복하지 말고 그 폴더를 계속 연다. 이미 clone이 있으면 `git pull`만.
-2. Obsidian/VS Code: Obsidian은 같은 폴더를 vault로 연다. VS Code는 같은 폴더를 창/멀티루트로 연다(코드/검색/커밋 확인용). WSL은 작업/실행용, Docker는 VS Code와 별개.
+2. Obsidian/VS Code: Obsidian은 같은 폴더를 vault로 연다. VS Code는 같은 폴더를 창/멀티루트로 연다(코드/검색/커밋 확인용). WSL은 작업/실행용, Docker 미사용.
 3. 작업 전 동기화: `git fetch --prune` → `git pull --ff-only`. 로컬 커밋이 있어 ff-only가 실패하면 브랜치/병합으로 해결. Obsidian Git의 "Pull on startup"을 켜면 앱 시작 시 자동.
 4. 편집: Obsidian에서 직접 편집하거나, ChatGPT에 관련 노트/섹션을 붙여 수정안을 받고 복사/적용. 볼트 전체 업로드보다 필요한 부분만. Projects/Memory/커스텀 인스트럭션 범위 확인.
 5. 자동 커밋/푸시: `default/<task>`(default/Hermes/직접 프롬프트)에서만. `human/<task>`와 다른 프로필은 수동/통제된 커밋·푸시 + PR. Obsidian Git 플러그인은 브랜치 조건을 못 거르므로 자동 커밋은 `default/*` 래퍼/CLI로, 플러그인은 수동/자동 끄기. `main` 자동 푸시 금지. `.gitignore`에 workspace/cache/trash/시크릿 확인. 시크릿/토큰이 커밋되지 않는지 확인.
@@ -188,7 +190,7 @@ CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱
 ### 장/단점
 - 장점: Codex/CLI 없이 ChatGPT 채팅으로 초안/수정/요약. 자동 커밋/푸시는 Obsidian Git으로 자동화. GitHub 백업/이력. VS Code/WSL은 코드/실행용.
 - 단점: ChatGPT는 로컬 폴더 자동 접근/직접 쓰기 불가(업로드/붙여넣기/읽기 연결 범위). 자동 커밋은 AI 없이 플러그인/CLI가 한다. 앱 꺼짐/간격/충돌 시 지연. GitHub는 실시간 동기화 아님. ChatGPT GitHub 연결은 읽기 전용.
-- 적합: ChatGPT 채팅 중심 + 자동 커밋은 플러그인 + 코드/빌드는 VS Code/WSL/Docker. Codex가 필요 없을 때.
+- 적합: ChatGPT 채팅 중심 + 자동 커밋은 플러그인 + 코드/빌드는 VS Code/WSL. Codex가 필요 없을 때.
 - 부적합: ChatGPT가 직접 파일을 편집/커밋/푸시해야 하거나, 여러 기기/동시 편집이 많을 때. 그 경우 Codex/에이전트/로컬 Git 자동화/브랜치 전략이 필요.
 
 ## 장/단점: Hermes 사용 vs 미사용
@@ -208,11 +210,11 @@ CODEX + Obsidian은 직접 셋업이 기본이다. Codex는 ChatGPT 데스크톱
 ## 남은 확인/결정
 - 운영 결정: 미결정. 권고는 "직접 기본 + Hermes 선택"이다. B(Hermes 중심)는 반복/상시 요구가 확인될 때만 승격한다.
 - 확인 필요: Codex 버전/플랜, Codex 데스크톱의 로컬 플러그인/MCP Apps 지원, Obsidian 1.12+/MCP 플러그인, Linux 호스트에서 Computer Use가 꼭 필요한지, 원격/모바일 필요 여부, Hermes 확장/플러그인 호환성, 실제 비용/한도.
-- 실제 구성 확인: Docker Desktop(WSL2 backend), Obsidian Windows, VS Code Windows + WSL 연결(작업은 WSL), Docker는 VS Code와 별개, Codex 미사용/ChatGPT 구독만, 볼트 1개/GitHub 최신. Obsidian Git 자동 커밋/푸시 설정 여부(플러그인 데이터 없음/미커밋 변경). 기존 OCI 중심 결정과 별개다.
-- 재시작 로그인: `/opt/data` 마운트로 기존 gh 로그인 유지. `GH_TOKEN`이 Hermes 서비스에 주입되면 저장 토큰 없이도 동작. compose 평문 토큰은 피하고 `.env`/secret 사용. 확인은 헤르메스 터미널/에이전트 셸에서 `gh auth status 2>&1 | sed -n "1,5p"`처럼 직접 실행. 호스트에서 `hermes` 컨테이너 내부 명령을 실행할 때만 `docker exec hermes ...`; 이 에이전트 셸에는 docker 소켓이 없어 컨테이너 안으로 들어가는 래퍼는 불필요.
+- 실제 구성 확인: Docker 미사용(2026-12-22 제거), Obsidian Windows, VS Code Windows + WSL 연결(작업은 WSL), Codex 미사용/ChatGPT 구독만, 볼트 1개/GitHub 최신. Obsidian Git 자동 커밋/푸시 설정 여부(플러그인 데이터 없음/미커밋 변경). 기존 OCI 중심 결정과 별개다.
+- 재시작 로그인: gh 로그인은 `~/.config/gh`/Hermes 설정에서 유지. `GH_TOKEN`은 `~/.hermes/.env`/시크릿에서 주입되면 저장 토큰 없이 동작. 평문 토큰은 피하고 `.env`/secret 사용. 확인은 헤르메스 터미널/에이전트 셸에서 `gh auth status 2>&1 | sed -n "1,5p"`처럼 직접 실행. Docker/컨테이너는 제거되어 `docker exec` 래퍼는 불필요.
 - 볼트 워크플로 결정: 코딩과 동일하게 `<profile>/<task>` 브랜치 + PR. default/Hermes/직접 지시는 `default/<task>`, 사람 직접은 `human/<task>`. 병합 후 원격 `main` 최신 확인 → 로컬 `pull --ff-only`/clone. `main` 자동 푸시 금지(긴급 예외만 사후 기록).
 - 자동 커밋 조건: `default/<task>`만. `human`/다른 프로필 수동. Obsidian Git 플러그인 전체 자동은 브랜치 조건을 못 거르므로 래퍼/CLI 사용.
-- 판정을 바꾸는 항목: Codex 데스크톱이 로컬 플러그인/MCP Apps를 지원하지 않으면 임베드는 불가하고 `mcp-serve`만 가능하다. OCI Linux에서 Computer Use가 꼭 필요하면 Linux 프리뷰로는 안 되므로 원격 데스크톱 호스트/VM 또는 구조화 도구로 우회한다. 모바일/원격이 필요 없으면 원격 설정을 생략해 단순화한다. 볼트가 Docker named volume이고 Obsidian이 Windows에서 직접 열 수 없으면 클론/바인드 마운트/미러 없이는 직접 셋업이 성립하지 않는다. ChatGPT GitHub 연결은 읽기 전용이라 커밋/푸시는 Obsidian Git/CLI/Codex가 필요하다.
+- 판정을 바꾸는 항목: Codex 데스크톱이 로컬 플러그인/MCP Apps를 지원하지 않으면 임베드는 불가하고 `mcp-serve`만 가능하다. OCI Linux에서 Computer Use가 꼭 필요하면 Linux 프리뷰로는 안 되므로 원격 데스크톱 호스트/VM 또는 구조화 도구로 우회한다. 모바일/원격이 필요 없으면 원격 설정을 생략해 단순화한다. 볼트가 Windows/WSL 경로로 직접 열리지 않으면 클론/미러/경로 정리 없이는 직접 셋업이 성립하지 않는다. ChatGPT GitHub 연결은 읽기 전용이라 커밋/푸시는 Obsidian Git/CLI/Codex가 필요하다.
 - 미검증: 실제 로그인/설치/버전/플랜/비용/서버/컨테이너 상태. 이 검토는 공식 문서 기반이며, 사용자 환경에서 실행해 확인한 것이 아니다.
 
 ## 출처

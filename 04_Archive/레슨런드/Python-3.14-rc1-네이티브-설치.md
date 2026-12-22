@@ -1,7 +1,7 @@
 ---
 created: 2026-12-22
 tags: [hermes, wsl2, python, uv, native-install]
-status: 신규
+status: 승인
 security: 일반
 status_updated: 2026-12-22
 ---

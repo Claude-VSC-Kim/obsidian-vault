@@ -2,6 +2,7 @@
 set -euo pipefail
 
 # 실행 환경 자동 감지: 컨테이너 안이면 직접 hermes, 호스트면 docker exec hermes.
+# 2026-12-22: Hermes는 WSL2 네이티브. 이 스크립트는 Docker/컨테이너 모드 전용(네이티브 미지원).
 # Hermes 프로필 생성용. 다른 AI 모델에는 qa 대신 검증 에이전트/상위 에이전트/사용자로 매핑한다.
 CONTAINER="${CONTAINER:-hermes}"
 
@@ -9,11 +10,12 @@ MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
   if [ -f /.dockerenv ] && command -v hermes >/dev/null 2>&1; then
     MODE=container
-  elif command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
+  elif command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$CONTAINER"; then
     MODE=host
   else
     echo "오류: 실행 환경을 확인할 수 없습니다." >&2
     echo "컨테이너 안이면 MODE=container, 호스트에서 컨테이너가 보이면 MODE=host로 지정하세요." >&2
+    echo "네이티브 WSL2 환경에서는 이 스크립트가 지원되지 않습니다(Docker 모드 전용)." >&2
     exit 1
   fi
 fi
