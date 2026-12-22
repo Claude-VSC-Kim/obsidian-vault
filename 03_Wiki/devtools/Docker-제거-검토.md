@@ -150,6 +150,7 @@ tags: [hermes, docker, wsl2, architecture, migration]
 - 설치됨: `/home/byja3n/.config/systemd/user/hermes-gateway.service` (inactive/disabled, linger enabled)
 - ExecStart/ExecStop: `/home/byja3n/.local/bin/hermes` (symlink → `.venv/bin/hermes`)
 - `HERMES_HOME=/home/byja3n/.hermes`, `OBSIDIAN_VAULT_PATH=/mnt/c/Users/Administrator/Documents/Hermes_vault`, 포트 9119/8642
+- 커밋: vault `98cf673` (`default/wsl-hermes-native-2026-12-22`), compose `095bfbb`/ `88f164f` (같은 브랜치)
 
 ### 사전 조정
 - `/home/byja3n/.hermes/.env`: `GIT_HUB_TOKEN`, `GH_TOKEN` 추가(600). 기존 `API_SERVER_KEY`, `TELEGRAM_BOT_TOKEN` 유지.
@@ -174,4 +175,4 @@ tags: [hermes, docker, wsl2, architecture, migration]
 ### 남은 확인
 - Telegram/크론/스킬 실실행: 컷오버 후 실제 토큰으로 확인(테스트에서는 토큰 제거).
 - 8642/9119의 Windows→WSL 접근/Obsidian 플러그인 연결 확인.
-- 미커밋 변경 커밋/푸시 여부: 이 노트와 네이티브 설정 커밋 후 별도 판단.
+- 커밋 완료: vault `98cf673`, compose `095bfbb`/`88f164f` (브랜치 `default/wsl-hermes-native-2026-12-22`). 푸시/머지 여부는 별도 판단.
