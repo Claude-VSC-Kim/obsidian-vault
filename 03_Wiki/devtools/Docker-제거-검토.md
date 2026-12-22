@@ -155,7 +155,7 @@ tags: [hermes, docker, wsl2, architecture, migration]
 ### 사전 조정
 - `/home/byja3n/.hermes/.env`: `GIT_HUB_TOKEN`, `GH_TOKEN` 추가(600). 기존 `API_SERVER_KEY`, `TELEGRAM_BOT_TOKEN` 유지.
 - `/home/byja3n/.hermes/.ssh/config`: WSL 키 + 컨테이너 키 두 경로. 네이티브는 WSL 키, 컨테이너는 기존 키 사용.
-- 테스트 홈 `/tmp/hermes-native-test`는 검증용; 실제 서비스는 `/home/byja3n/.hermes` 사용.
+- 검증용 테스트 홈은 사용 중지; 실제 서비스는 `/home/byja3n/.hermes` 사용.
 
 ### 컷오버
 - WSL 터미널(에이전트 세션 밖)에서 `cd /home/byja3n/hermes-workspace/native && ./cutover.sh`
