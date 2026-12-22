@@ -179,8 +179,15 @@ tags: [hermes, docker, wsl2, architecture, migration]
 - doctor: `hermes doctor --fix`로 `.local/bin/hermes`를 PM launcher(regular file)로 교체; broken symlink 경고 해소. 남은 경고는 선택 API 키 미설정(치명적 아님).
 - cutover: doctor를 `/home/byja3n/.local/bin/hermes` 절대 경로로 호출해 PATH 의존성 제거.
 - 백업 `final-20261222-151745` SHA256 OK (6.5GB).
-- 관찰: `stored identity mismatch` 경고는 로컬 세션 레시트 핸드오프 관련 부팅 휴리스틱 경고; 롤백 원인 아님. 다음 컷오버 후 지속 여부 확인.
+- 정정: 원인은 고아 `gateway.local_policy.v1:<id>` 레시트(옛 `/opt/data` 프로필, `sessions` 행 없음) 14개였음. 라이브에서 삭제하고 테스트 게이트웨이에서 0건 확인. 다음 컷오버에서 확인.
 - 다음: `./cutover.sh`를 에이전트 세션 밖 WSL 터미널에서 재실행. 롤백 로그에 reason이 남음.
+
+### 2026-12-22 identity mismatch 원인/정리
+- 원인: 옛 컨테이너 프로필(`/opt/data`)의 `gateway.local_policy.v1:<id>` 레시트 14개가 `state_meta`에 남았지만 `sessions` 행이 없음. 네이티브 프로필(`/home/byja3n/.hermes`)과 레시트 프로필이 달라 `_checked_entry`가 거부. 부팅 휴리스틱은 핸드오프 레시트만 정리해서 고아 로컬 레시트는 못 지움.
+- 조치: `state-db-pre-cleanup-20261222-153148.db` 백업 후 라이브에서 고아 정책 레시트 14개 삭제(라우팅 28개는 이미 삭제). 현재 세션 `local-585385...`의 행/레시트는 유지, `integrity_check: ok`.
+- 검증: 19119/18642 테스트 게이트웨이(복사본)에서 `stored identity mismatch` 0건. 남은 경고는 현재 컨테이너 세션을 임시 프로필에서 본 `session_unattended_unknown` 1건(별개).
+- 재발 방지: `native/cleanup_orphan_receipts.py` 추가(dry-run 기본, `--apply`). `sessions` 행이 없는 고아 레시트/라우팅만 삭제.
+- 다음 컷오버: 14개 경고는 사라져야 함. 현재 세션의 unknown 경고는 별개.
 
 ### 남은 확인
 - Telegram/크론/스킬 실실행: 컷오버 후 실제 토큰으로 확인(테스트에서는 토큰 제거).
