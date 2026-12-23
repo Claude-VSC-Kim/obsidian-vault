@@ -1,9 +1,9 @@
 ---
 created: 2026-11-25
 tags: [devtools, hermes, wsl2, boot]
-status: 승인 대기
+status: 승인
 security: 일반
-status_updated: 2026-12-22
+status_updated: 2026-12-23
 ---
 
 # Hermes 부팅 타이밍 문제 (WSL2)
@@ -24,6 +24,7 @@ WSL2/Windows 재부팅 후 Hermes 터미널을 열면:
 
 - WSL2 Ubuntu 24.04, `/etc/wsl.conf`에 `systemd=true`, 기본 사용자 `byja3n`.
 - `hermes-gateway.service`는 사용자 systemd 서비스, enabled + linger.
+- 로그온 시 WSL을 깨우는 시작프로그램 항목은 [[Hermes WSL 자동 시작]]에 정리.
 - 유닛: `After=network-online.target`, `Wants=network-online.target`, `Restart=always`, `RestartSec=5`.
 - 데이터/설정은 네이티브 ext4 `~/.hermes` (Docker 바인드 마운트 아님). 포트 8642/9119.
 - Docker Desktop/작업 스케줄러/`restart: no`는 현재 운영 경로가 아니다.
