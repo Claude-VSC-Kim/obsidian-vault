@@ -9,7 +9,7 @@ tags: [chatgpt, project-rules, template, git, github]
 # ChatGPT 프로젝트 규칙 템플릿
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[AI-지시-샘플]] · [[AI 규칙 모델 중립 기준]] · [[프로젝트-생성-개발-루트-ChatGPT-비교-보고서]] · [[하네스와-워크트리-지원-매트릭스]] · [[Claude]]
+- 관련: [[AI-지시-샘플]] · [[AI 규칙 모델 중립 기준]] · [[프로젝트-생성-개발-루트-ChatGPT-비교-보고서]] · [[하네스와-워크트리-지원-매트릭스]] · [[Claude/CLAUDE]]
 
 > 용도: ChatGPT Project의 Project instructions/파일에 넣는 프로젝트 규칙 템플릿. 전역 Custom instructions/Memory는 쓰지 않는 운용. 다른 모델/실행기에는 같은 Git/GitHub/실행기 절차를 어댑터 문법으로 옮긴다. 샘플 원본: `AI-지시-샘플/files/openai/ChatGPT instructions.md`.
 
@@ -62,4 +62,4 @@ tags: [chatgpt, project-rules, template, git, github]
 - [[AI 규칙 모델 중립 기준]] — 공통 규칙/모델 중립 원칙
 - [[프로젝트-생성-개발-루트-ChatGPT-비교-보고서]] — ChatGPT 개념도/Claude 비교
 - [[하네스와-워크트리-지원-매트릭스]] — 도구별 worktree/기본값
-- [[Claude]] — Claude Code/CLAUDE.md 운영 노트
+- [[Claude/CLAUDE]] — Claude Code/CLAUDE.md 운영 노트

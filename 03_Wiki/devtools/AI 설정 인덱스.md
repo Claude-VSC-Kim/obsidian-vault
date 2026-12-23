@@ -9,7 +9,7 @@ status_updated: 2026-12-20
 # AI 설정 인덱스
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[Claude]] · [[ChatGPT 구독 절약]] · [[CLAUDE-문서-후보]] · [[ChatGPT 작동 방식·사용·확장 정리]] · [[AI 규칙 모델 중립 기준]]
+- 관련: [[Claude/CLAUDE]] · [[ChatGPT 구독 절약]] · [[CLAUDE-문서-후보]] · [[ChatGPT 작동 방식·사용·확장 정리]] · [[AI 규칙 모델 중립 기준]]
 
 ## 1. 목적
 
@@ -77,7 +77,7 @@ status_updated: 2026-12-20
 
 ## 5. 기존 노트와의 관계
 
-- [[Claude]] — Claude Code/CLAUDE.md 운영 폴더.
+- [[Claude/CLAUDE]] — Claude Code/CLAUDE.md 운영 폴더.
 - [[CLAUDE-문서-후보]] — Claude Code 전용 CLAUDE.md 템플릿/판단 기준.
 - [[ChatGPT 구독 절약]] — ChatGPT 구독 사용량/한도/크레딧.
 - [[ChatGPT 작동 방식·사용·확장 정리]] — ChatGPT 아키텍처/사용 팁/MCP/플러그인/스킬.

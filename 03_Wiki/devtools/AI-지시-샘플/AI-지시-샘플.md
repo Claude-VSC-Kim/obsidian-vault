@@ -9,7 +9,7 @@ status_updated: 2026-12-23
 # AI 지시 샘플
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[AI 설정 인덱스]] · [[Claude]] · [[ChatGPT 구독 절약]] · [[AI 규칙 모델 중립 기준]]
+- 관련: [[AI 설정 인덱스]] · [[CLAUDE]] · [[ChatGPT 구독 절약]] · [[AI 규칙 모델 중립 기준]]
 
 ## 하위 노트
 

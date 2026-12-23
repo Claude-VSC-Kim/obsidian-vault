@@ -8,7 +8,7 @@ status_updated: 2026-12-23
 
 # CLAUDE.md에 넣을 내용 후보
 
-- 상위 카테고리: [[Claude]]
+- 상위 카테고리: [[CLAUDE]]
 - 관련: [[Claude Code CLI 토큰 절약]] · [[에이전트 위임과 검증]] · [[AI 설정 인덱스]] · [[03_Wiki/devtools/Claude/samples/samples]] · [[모델 자기 검토와 검증]] · [[하네스로-재설계-영상-적용-보고서]]
 
 > 이 문서는 Claude Code 전용이다. 다른 AI의 첫 읽기 파일/범위는 [[AI 설정 인덱스]]를 참고한다.

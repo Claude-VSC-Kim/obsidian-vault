@@ -21,7 +21,7 @@ status_updated: 2026-12-23
 - [[Hermes 토큰 사용량 절약]] — 모델별 설정보다 작업 습관 중심
 - [[Hermes 토큰 절약 설정]] — SOUL.md용 운영 규칙 요약
 - [[Claude Code CLI 토큰 절약]] — Hermes에서 Claude Code CLI 사용 시 토큰 절감
-- [[Claude]] — Claude Code/CLAUDE.md 운영 노트 (폴더)
+- [[Claude/CLAUDE]] — Claude Code/CLAUDE.md 운영 노트 (폴더)
 - [[프로젝트-생성-작업-시작-루트]] — 모델 중립 프로젝트 생성→스캐폴드→브랜치→구현/재작업→PR→병합→필요시 최종 검증 순서(개념도 포함)
 - [[OCI Linux에서 Claude Desktop 기능 대체 검토]] — OCI Linux에서 Claude Desktop 기능 대체 검토(검토 기록)
 - [[ChatGPT 구독 절약]] — ChatGPT 구독 사용 한도/절약

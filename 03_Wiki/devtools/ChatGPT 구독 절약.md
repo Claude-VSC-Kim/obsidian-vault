@@ -9,7 +9,7 @@ status_updated: 2026-12-16
 # ChatGPT 구독 절약
 
 - 상위 카테고리: [[devtools]]
-- 관련: [[Claude Code CLI 토큰 절약]] · [[Claude]] · [[ChatGPT 작동 방식·사용·확장 정리]]
+- 관련: [[Claude Code CLI 토큰 절약]] · [[Claude/CLAUDE]] · [[ChatGPT 작동 방식·사용·확장 정리]]
 
 ## 1. 전제
 
