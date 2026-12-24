@@ -1,12 +1,12 @@
 ---
-description: "Project-wide coding and verification baseline"
+description: "프로젝트 전체 코딩/검증 기준선"
 globs: "src/**/*.ts"
 alwaysApply: false
 ---
-# [SAMPLE] Cursor project rule
+# [샘플] Cursor 프로젝트 규칙
 
-> SAMPLE: `.cursor/rules/*.mdc` only; a plain `.md` file in this folder is ignored. Use `alwaysApply: true` for every session, or `description` for agent-selected rules.
+> 샘플: `.cursor/rules/*.mdc`만 인식한다. 이 폴더의 일반 `.md`는 무시된다. 매 세션 적용은 `alwaysApply: true`, 에이전트 선택은 `description`을 사용한다.
 
-- Follow the project baseline in `AGENTS.md`/the project instructions.
-- Run the narrowest relevant tests after changes.
-- Keep diffs small and explain trade-offs.
+- `AGENTS.md`/프로젝트 지침의 기준선을 준수한다.
+- 변경 후 가장 좁은 관련 테스트를 실행한다.
+- diff를 작게 유지하고 트레이드오프를 설명한다.
