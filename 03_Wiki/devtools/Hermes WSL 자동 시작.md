@@ -8,7 +8,7 @@ status_updated: 2026-12-23
 
 # Hermes WSL 자동 시작
 
-- 상위: [[devtools]]
+- 상위 카테고리: [[devtools]]
 - 관련: [[Hermes 부팅 타이밍 문제 (WSL2)]], [[Hermes 게이트웨이 운영]], [[Docker-제거-검토]]
 
 ## 한 줄 결론
