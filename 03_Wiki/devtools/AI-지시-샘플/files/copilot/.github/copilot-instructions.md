@@ -1,6 +1,4 @@
-# [샘플] GitHub Copilot 저장소 전체 지침
 
-> 샘플: GitHub/IDE Copilot 저장소 전체 지침. 경로별 규칙은 `.github/instructions/*.instructions.md`에 둠.
 
 - 지원 시 `AGENTS.md` 프로젝트 기준선 준수.
 - 변경 최소화; 관련 테스트 실행.

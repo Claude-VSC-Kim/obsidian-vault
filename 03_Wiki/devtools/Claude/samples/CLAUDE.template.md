@@ -1,6 +1,5 @@
-# [샘플] Claude Code 어댑터
 
-> 샘플: 공통 기준선 위의 얇은 어댑터. `CLAUDE.md`와 `AGENTS.md`가 나란히 있다고 가정한다. 기준선이 다른 위치면 import를 조정한다.
+# Claude Code 어댑터
 
 @AGENTS.md
 

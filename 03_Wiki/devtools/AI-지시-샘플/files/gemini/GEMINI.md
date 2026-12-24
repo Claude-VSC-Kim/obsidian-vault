@@ -1,6 +1,5 @@
-# [샘플] Gemini CLI 컨텍스트
 
-> 샘플: Gemini CLI는 `GEMINI.md`를 읽음. `context.fileName`으로 `AGENTS.md`/`CONTEXT.md` 지정 가능; 기준선은 `../AGENTS.md`.
+# Gemini CLI 컨텍스트
 
 ## 추가 규칙
 - 프로젝트 지침/`../AGENTS.md` 기준선 준수.

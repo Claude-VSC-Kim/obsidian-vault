@@ -1,9 +1,7 @@
 ---
 applyTo: "src/**/*.ts"
 ---
-# [샘플] 경로별 Copilot 규칙
 
-> 샘플: 이 파일은 일치 경로에 적용. `applyTo` 저장소 값으로 치환.
 
 `src/` 아래 TypeScript 파일:
 - 엄격한 타입링 사용; 근거 없으면 `any` 금지.

@@ -1,6 +1,7 @@
-# [샘플] Claude Code 어댑터
 
-> 샘플: 기준선은 프로젝트 `AGENTS.md`(`../AGENTS.md`). 이 파일은 Claude 전용 차이만 둔다.
+# Claude Code 어댑터
+
+@../AGENTS.md
 
 ## 추가 규칙
 - 수정 대상 경로의 프로젝트 지침/`.claude/rules/*`/중첩 `AGENTS.md`를 확인한다.

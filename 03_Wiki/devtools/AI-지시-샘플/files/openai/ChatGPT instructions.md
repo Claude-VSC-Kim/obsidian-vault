@@ -1,4 +1,3 @@
-# [샘플] ChatGPT 프로젝트 규칙 (전역 미사용)
 
 > ChatGPT Project의 Project instructions/파일에 넣는 프로젝트 규칙. 전역 Custom instructions/Memory는 쓰지 않음. ChatGPT는 Git 저장소에 자동 접근하지 않으므로 Git 실행은 로컬 Git/Obsidian Git/CI/별도 자동화가 한다.
 
