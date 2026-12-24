@@ -1,9 +1,9 @@
 ---
 created: 2026-12-06
 tags: [ai, instructions, samples, adapters]
-status: 승인
+status: 승인 대기
 security: 일반
-status_updated: 2026-12-23
+status_updated: 2026-12-25
 ---
 
 # AI 지시 샘플
@@ -100,6 +100,11 @@ status_updated: 2026-12-23
 - `files/AGENTS.md`/`AGENTS.template.md`에 `## 검증` 절을 명시: 코드 변경 시 구현 확인 검증, 결과물만이면 결과물 기준/실행 주체 별도, 증거 없는 “통과” 금지. CLAUDE 어댑터에도 같은 단서.
 - Copilot/Windsurf/Cline/Cursor/Roo/Continue/Aider는 이미 5~12줄/기준선 참조라 수정하지 않음. 필요하면 같은 룰 테스트 적용.
 - 공식 문서 기준은 위와 동일; ChatGPT는 파일 자동 로드가 아니라 Project instructions/메모리 매핑이라는 점 유지.
+
+## 2026-12-25 샘플 정리
+- `../Claude/samples/AGENTS.template.md` 66줄 전체 복제본 → 얇은 템플릿/원본 링크.
+- 기준선은 `files/AGENTS.md` 하나; `../Claude/samples/samples.md`의 66줄 기록은 이력.
+- `../Claude/samples/samples.md` 파일 지도/복사 절차/검증 갱신.
 
 ## 주의
 

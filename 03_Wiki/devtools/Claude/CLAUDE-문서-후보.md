@@ -1,9 +1,9 @@
 ---
 created: 2026-12-06
 tags: [claude, claude-code, claude-md, hermes, rules, skills]
-status: 승인
+status: 승인 대기
 security: 일반
-status_updated: 2026-12-23
+status_updated: 2026-12-25
 ---
 
 # CLAUDE.md에 넣을 내용 후보
@@ -163,3 +163,8 @@ status_updated: 2026-12-23
 - `files/AGENTS.md`/`AGENTS.template.md`에 `## 검증` 절 추가: 코드 변경 시 구현 확인 검증, 결과물만이면 결과물 기준/실행 주체 별도, 증거 없는 “통과” 금지. CLAUDE 어댑터에도 같은 단서.
 - 공식 확인: Claude Best practices/Memory, changelog 2.1.277 AGENTS.md 대체 로드/2.1.354 `CLAUDE_CONFIG_DIR`·`omitClaudeMd`·symlink, Opus 5.6은 모델/마이그레이션(규칙 파일 문법 변경 아님), AGENTS.md spec.
 - 3회 검토/삭감표/남은 위험은 [[규칙 파일 최소화-2026-12-23]]에 기록. 실제 `claude` 런타임/로드/프롬프트 감사는 미검증.
+
+## 17. 2026-12-25 샘플 정리
+- `Claude/samples/AGENTS.template.md` 66줄 전체 복제본 → 얇은 템플릿/원본 링크.
+- 기준선은 `03_Wiki/devtools/AI-지시-샘플/files/AGENTS.md`; `CLAUDE.template.md`는 얇은 어댑터.
+- 2026-12-23 삭감표의 66줄은 이력.
