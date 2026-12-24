@@ -91,7 +91,7 @@ status_updated: 2026-12-20
 ## 6. 샘플/어댑터
 
 - [[AI-지시-샘플/AI-지시-샘플]] — AI별 샘플/어댑터와 파일 지도.
-- [[03_Wiki/devtools/Claude/samples/samples]] — Claude Code 규칙/어댑터/스킬/서브에이전트/훅 샘플 키트. `AGENTS.template`은 얇은 템플릿/안내이며 전체 기준선은 `[[AI-지시-샘플/files/AGENTS.md]]`.
+- [[03_Wiki/devtools/Claude/samples/samples]] — Claude Code 규칙/어댑터/스킬/서브에이전트/훅 샘플 키트. `AGENTS.md`는 룰북이고 `AGENTS.template`은 없다.
 - 공통 기준선 `files/AGENTS.md` + 얇은 AI별 어댑터 구조. 독립 복사본을 늘리지 않는다.
 - 샘플은 문서 기준/미검증이다. 새 세션에서 로드/적용을 확인한 뒤 이 인덱스의 상태/검증 열에 기록한다.
 

@@ -59,7 +59,7 @@ status_updated: 2026-12-25
 - 사용자 요청으로 클린 세션 테스트는 생략. 실제 로드/적용은 미검증(문서 기준/미검증) 유지.
 
 ## 2026-12-14 카파시 4원칙
-- [[AGENTS.template]]와 `AI-지시-샘플/files/AGENTS.md`의 `## 작업 원칙`에 4원칙+자명 예외 5줄 적용 완료.
+- [[03_Wiki/devtools/AI-지시-샘플/files/AGENTS]]와 `AI-지시-샘플/files/AGENTS.md`의 `## 작업 원칙`에 4원칙+자명 예외 5줄 적용 완료.
 - 어댑터/65줄 복제/외부 설치는 보류. 기준/검증/롤백: [[카파시-4원칙-적용-기준]].
 
 ## 2026-12-17 AI 첫 읽기 문서
@@ -102,9 +102,8 @@ status_updated: 2026-12-25
 - 공식 문서 기준은 위와 동일; ChatGPT는 파일 자동 로드가 아니라 Project instructions/메모리 매핑이라는 점 유지.
 
 ## 2026-12-25 샘플 정리
-- `../Claude/samples/AGENTS.template.md` 66줄 전체 복제본 → 얇은 템플릿/원본 링크.
-- 기준선은 `files/AGENTS.md` 하나; `../Claude/samples/samples.md`의 66줄 기록은 이력.
-- `../Claude/samples/samples.md` 파일 지도/복사 절차/검증 갱신.
+- `../Claude/samples/AGENTS.template.md`/사용법 안내를 제거했다. `files/AGENTS.md`를 공통 룰북으로 고정한다.
+- `../Claude/samples/samples.md` 파일 지도/복사 절차/검증 갱신. 2026-12-23의 66줄 기록은 이력.
 
 ## 주의
 
